@@ -1,0 +1,119 @@
+{
+ "recovery": {
+  "200": {
+   "Caesar": {
+    "recovered_%": 100.0,
+    "seconds": 0.0,
+    "ioc": 0.0711
+   },
+   "Monoalphabetic": {
+    "recovered_%": 78.0,
+    "seconds": 0.04,
+    "ioc": 0.0711
+   },
+   "Vigenere": {
+    "recovered_%": 100.0,
+    "seconds": 0.0,
+    "ioc": 0.0428
+   },
+   "Columnar": {
+    "recovered_%": 100.0,
+    "seconds": 0.09,
+    "ioc": 0.0711
+   }
+  },
+  "1000": {
+   "Caesar": {
+    "recovered_%": 100.0,
+    "seconds": 0.0,
+    "ioc": 0.0697
+   },
+   "Monoalphabetic": {
+    "recovered_%": 100.0,
+    "seconds": 0.07,
+    "ioc": 0.0697
+   },
+   "Vigenere": {
+    "recovered_%": 100.0,
+    "seconds": 0.0,
+    "ioc": 0.0422
+   },
+   "Columnar": {
+    "recovered_%": 100.0,
+    "seconds": 0.19,
+    "ioc": 0.0697
+   }
+  },
+  "10000": {
+   "Caesar": {
+    "recovered_%": 100.0,
+    "seconds": 0.02,
+    "ioc": 0.0682
+   },
+   "Monoalphabetic": {
+    "recovered_%": 99.8,
+    "seconds": 0.32,
+    "ioc": 0.0682
+   },
+   "Vigenere": {
+    "recovered_%": 100.0,
+    "seconds": 0.03,
+    "ioc": 0.0423
+   },
+   "Columnar": {
+    "recovered_%": 100.0,
+    "seconds": 1.09,
+    "ioc": 0.0682
+   }
+  }
+ },
+ "keyspace": {
+  "Caesar": [
+   26,
+   4.700439718141092
+  ],
+  "Monoalphabetic": [
+   "26!",
+   88.38195332701626
+  ],
+  "Vigenere (length 8)": [
+   "26^8",
+   37.603517745128734
+  ],
+  "Columnar (8 columns)": [
+   "8!",
+   15.29920801838728
+  ]
+ },
+ "sample": {
+  "plain": "PATIENTIDDIAGNOSISTHENURSESHOULDRECORDTHETEMPERATUREEVERYSEV",
+  "Caesar": "WHAPLUAPKKPHNUVZPZAOLUBYZLZOVBSKYLJVYKAOLALTWLYHABYLLCLYFZLC",
+  "Monoalphabetic": "YORQEJRQIIQOAJXHQHRKEJDPHEHKXDUIPELXPIRKEREWYEPORDPEEBEPNHEB",
+  "Vigenere": "WOLXMGTTKRAPOGODPGLWMGUCZSKWWNLOYSUDZWTSLHWBXXRLAIJTMOECFGWK",
+  "Columnar": "EGEORPEELSAIRNSTTOIROEOERAEESELBOULTREUYEOBBEIHIINSOSLWRHREA"
+ },
+ "kasiski": [
+  [
+   4,
+   65
+  ],
+  [
+   8,
+   65
+  ],
+  [
+   5,
+   16
+  ],
+  [
+   10,
+   16
+  ],
+  [
+   7,
+   10
+  ]
+ ],
+ "vig_key_found": "HOSPITAL",
+ "ioc_plain": 0.0682
+}

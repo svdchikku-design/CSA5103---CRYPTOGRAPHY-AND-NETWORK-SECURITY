@@ -1,0 +1,64 @@
+{
+ "risks": [
+  {
+   "attack": "Modification of prescriptions/lab values",
+   "type": "Active",
+   "vulnerability": "Classical ciphers give no integrity check",
+   "L": 4,
+   "I": 5,
+   "safety": 5,
+   "risk": 20,
+   "reason": "Ciphertext can be altered unnoticed; a wrong dose can harm"
+  },
+  {
+   "attack": "Eavesdropping on records",
+   "type": "Passive",
+   "vulnerability": "Public network and weak reused keys",
+   "L": 5,
+   "I": 4,
+   "safety": 2,
+   "risk": 20,
+   "reason": "Traffic is easy to capture and classical ciphers can be broken"
+  },
+  {
+   "attack": "Masquerade as a doctor",
+   "type": "Active",
+   "vulnerability": "Shared keys, no authentication",
+   "L": 3,
+   "I": 5,
+   "safety": 5,
+   "risk": 15,
+   "reason": "Anyone holding the key can issue orders"
+  },
+  {
+   "attack": "Replay of old orders",
+   "type": "Active",
+   "vulnerability": "No sequence numbers or timestamps",
+   "L": 3,
+   "I": 4,
+   "safety": 4,
+   "risk": 12,
+   "reason": "A valid old order can be sent again"
+  },
+  {
+   "attack": "Denial of service on records system",
+   "type": "Active",
+   "vulnerability": "Single central hospital",
+   "L": 3,
+   "I": 4,
+   "safety": 4,
+   "risk": 12,
+   "reason": "Clinics lose access to records during care"
+  },
+  {
+   "attack": "Traffic analysis",
+   "type": "Passive",
+   "vulnerability": "Message size and timing are visible",
+   "L": 4,
+   "I": 2,
+   "safety": 1,
+   "risk": 8,
+   "reason": "Reveals which clinic consults which specialist"
+  }
+ ]
+}

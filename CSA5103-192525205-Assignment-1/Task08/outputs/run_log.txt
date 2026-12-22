@@ -1,0 +1,16 @@
+{
+ "vigenere": {
+  "8": {
+   "key_letters_from_one_header": 8,
+   "key_letters_correct_from_300_messages": 8
+  },
+  "12": {
+   "key_letters_from_one_header": 9,
+   "key_letters_correct_from_300_messages": 12
+  },
+  "30": {
+   "key_letters_from_one_header": 9,
+   "key_letters_correct_from_300_messages": 30
+  }
+ }
+}

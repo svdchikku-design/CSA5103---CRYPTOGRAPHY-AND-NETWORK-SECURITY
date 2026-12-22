@@ -1,0 +1,48 @@
+{
+ "rows": 22,
+ "sample_rows": [
+  "01;P1001;UREA;130",
+  "02;P1002;CREATININE;165",
+  "03;P1003;SODIUM;062",
+  "04;P1004;POTASSIUM;379",
+  "05;P1005;HB;212"
+ ],
+ "cell_change": [
+  [
+   "07;P1007;PLATELET;089",
+   "07;P1007;PLATELET;039"
+  ]
+ ],
+ "cell_change_raises_error": false,
+ "row_swap_raises_error": false,
+ "simple": {
+  "original": 46,
+  "row_swap": 46,
+  "cell_change": 41
+ },
+ "weighted": {
+  "original": 20,
+  "row_swap": 50,
+  "cell_change": 9
+ },
+ "defeat_simple": {
+  "before": "01;P1001;UREA;130",
+  "after": "01;P1001;UREA;031",
+  "same_checksum": true
+ },
+ "defeat_weighted": {
+  "original_value": "130",
+  "forged_values_same_checksum": [
+   "181",
+   "211",
+   "262",
+   "343",
+   "394",
+   "424",
+   "475",
+   "505"
+  ],
+  "count": 13
+ },
+ "defeat_recompute": "The algorithm is public and unkeyed, so an attacker who can rewrite the message can rewrite the checksum."
+}

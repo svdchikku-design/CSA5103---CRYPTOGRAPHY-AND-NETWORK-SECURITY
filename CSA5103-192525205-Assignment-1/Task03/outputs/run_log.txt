@@ -1,0 +1,150 @@
+{
+ "K": [
+  [
+   3,
+   10,
+   20
+  ],
+  [
+   20,
+   9,
+   17
+  ],
+  [
+   9,
+   4,
+   19
+  ]
+ ],
+ "det": -1981,
+ "det_mod36": 35,
+ "det_inverse": 35,
+ "adjugate": [
+  [
+   103,
+   -110,
+   -10
+  ],
+  [
+   -227,
+   -123,
+   349
+  ],
+  [
+   -1,
+   78,
+   -173
+  ]
+ ],
+ "K_inverse": [
+  [
+   5,
+   2,
+   10
+  ],
+  [
+   11,
+   15,
+   11
+  ],
+  [
+   1,
+   30,
+   29
+  ]
+ ],
+ "messages": [
+  [
+   "PT-20481, AMOX 500MG",
+   "PT20481AMOX500MGXX",
+   "DLXOA27YD2GPCW0Y8H"
+  ],
+  [
+   "PT-31877, METF 850MG",
+   "PT31877METF850MGXX",
+   "X2GBD8LIZ55JRO9Y8H"
+  ],
+  [
+   "PT-40962, PARA 650MG",
+   "PT40962PARA650MGXX",
+   "HJZYLKSLYHUFRO9Y8H"
+  ],
+  [
+   "PT-55013, INSU 012IU",
+   "PT55013INSU012IUXX",
+   "10I3R65JASKQR2D40Z"
+  ],
+  [
+   "PATIENT ID 7719 DOSE 20MG",
+   "PATIENTID7719DOSE20MG",
+   "3L2AVLR9I7MGT3RGI04KA"
+  ]
+ ],
+ "known_blocks": [
+  [
+   "PT2",
+   "DLX"
+  ],
+  [
+   "OX5",
+   "2GP"
+  ],
+  [
+   "PT3",
+   "X2G"
+  ]
+ ],
+ "P_matrix": [
+  [
+   15,
+   14,
+   15
+  ],
+  [
+   19,
+   23,
+   19
+  ],
+  [
+   28,
+   31,
+   29
+  ]
+ ],
+ "C_matrix": [
+  [
+   3,
+   28,
+   23
+  ],
+  [
+   11,
+   6,
+   28
+  ],
+  [
+   23,
+   15,
+   6
+  ]
+ ],
+ "recovered": [
+  [
+   3,
+   10,
+   20
+  ],
+  [
+   20,
+   9,
+   17
+  ],
+  [
+   9,
+   4,
+   19
+  ]
+ ],
+ "triples_tried": 60,
+ "keyspace_note": "invertible 3x3 matrices mod 36"
+}
