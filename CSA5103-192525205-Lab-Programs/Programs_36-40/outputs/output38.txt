@@ -1,0 +1,7 @@
+Known plaintext : HELPMEPLEASE
+Known ciphertext: BLDEUKXWKUWO
+Using blocks 1 and 2:  K = C x P^-1 (mod 26)
+Recovered key: [9 4; 5 7]
+
+Chosen plaintext attack: encrypting BA gives column 1 and
+AB gives column 2 of K directly: BA -> JF, AB -> EH

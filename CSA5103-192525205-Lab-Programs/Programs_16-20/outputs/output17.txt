@@ -1,0 +1,24 @@
+Key       : 133457799BBCDFF1
+Ciphertext: 85E813540F0AB405
+
+Decryption uses the subkeys in reverse order.
+Right-rotation schedule for decryption: 0,1,2,2,2,2,2,2,1,2,2,2,2,2,2,1
+
+Round  1 uses K16 = CB3D8B0E17F5
+Round  2 uses K15 = BF918D3D3F0A
+Round  3 uses K14 = 5F43B7F2E73A
+Round  4 uses K13 = 97C5D1FABA41
+Round  5 uses K12 = 7571F59467E9
+Round  6 uses K11 = 215FD3DED386
+Round  7 uses K10 = B1F347BA464F
+Round  8 uses K9  = E0DBEBEDE781
+Round  9 uses K8  = F78A3AC13BFB
+Round 10 uses K7  = EC84B7F618BC
+Round 11 uses K6  = 63A53E507B2F
+Round 12 uses K5  = 7CEC07EB53A8
+Round 13 uses K4  = 72ADD6DB351D
+Round 14 uses K3  = 55FC8A42CF99
+Round 15 uses K2  = 79AED9DBC9E5
+Round 16 uses K1  = 1B02EFFC7072
+
+Decrypted : 0123456789ABCDEF

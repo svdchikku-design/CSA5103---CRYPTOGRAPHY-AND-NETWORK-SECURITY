@@ -1,0 +1,6 @@
+Enter keyword: CIPHER
+plain : ABCDEFGHIJKLMNOPQRSTUVWXYZ
+cipher: CIPHERABDFGJKLMNOQSTUVWXYZ
+Enter plaintext: Meet me at the library
+Encrypted text: KEET KE CT TBE JDIQCQY
+Decrypted text: MEET ME AT THE LIBRARY

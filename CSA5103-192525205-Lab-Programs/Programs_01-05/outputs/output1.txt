@@ -1,0 +1,4 @@
+Enter plaintext: Saveetha Engineering College
+Enter key k (1-25): 3
+Encrypted text: Vdyhhwkd Hqjlqhhulqj Froohjh
+Decrypted text: Saveetha Engineering College

@@ -1,0 +1,11 @@
+Enter keyword: MONARCHY
+Enter plaintext: instruments
+Playfair matrix:
+ M O N A R
+ C H Y B D
+ E F G I K
+ L P Q S T
+ U V W X Z
+Prepared text : INSTRUMENTSX
+Encrypted text: GATLMZCLRQXA
+Decrypted text: INSTRUMENTSX

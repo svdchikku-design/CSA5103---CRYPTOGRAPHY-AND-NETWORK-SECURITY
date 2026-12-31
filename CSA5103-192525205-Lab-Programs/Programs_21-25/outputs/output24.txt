@@ -1,0 +1,6 @@
+Public key: e = 31, n = 3599
+Trial division: p = 59, q = 61
+phi(n) = 3480
+Private key d = e^-1 mod phi(n) = 3031
+
+Check: M = 1234, C = 624, decrypted = 1234

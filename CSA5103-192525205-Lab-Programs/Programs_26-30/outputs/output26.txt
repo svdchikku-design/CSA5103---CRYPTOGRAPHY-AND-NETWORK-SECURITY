@@ -1,0 +1,7 @@
+Leaked key pair: e = 31, d = 3031, n = 3599
+From e*d - 1 = 93960 the modulus is factored: 59 x 61
+
+Bob publishes new e = 37 with the same n.
+Attacker computes the new private key d = 1693
+
+Not safe: Bob must generate a new modulus n.

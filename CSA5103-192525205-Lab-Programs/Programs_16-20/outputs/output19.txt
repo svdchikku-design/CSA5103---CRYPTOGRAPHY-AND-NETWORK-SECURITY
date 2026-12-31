@@ -1,0 +1,13 @@
+3DES in CBC mode (IV = 1234567890ABCDEF)
+
+P1 = 4E6F772069732074  ->  C1 = F3C0FF026C023089
+P2 = 68652074696D6520  ->  C2 = 656FBB169DEF7EDB
+P3 = 666F7220616C6C20  ->  C3 = 30BA36075D6F0176
+
+C1 decrypts to 4E6F772069732074
+C2 decrypts to 68652074696D6520
+C3 decrypts to 666F7220616C6C20
+
+Choice between chaining outside 3DES and inside each DES stage:
+(a) Security: outer CBC (used here); inner chaining has known attacks.
+(b) Performance: inner CBC, because the three stages can be pipelined.

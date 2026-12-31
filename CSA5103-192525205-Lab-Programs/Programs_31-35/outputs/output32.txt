@@ -1,0 +1,10 @@
+DSA: p = 607, q = 101, g = 64, public y = 212
+Message: Pay 500 to Bob  (toy hash = 40)
+
+Signature 1: k = 48, (r, s) = (81, 36)  verified
+Signature 2: k = 14, (r, s) = (46, 17)  verified
+
+RSA signature of the same hash, twice: 1607 and 1607
+
+Implication: DSA hides whether two messages are the same, but needs a
+fresh secret k each time; a repeated or leaked k reveals the private key.

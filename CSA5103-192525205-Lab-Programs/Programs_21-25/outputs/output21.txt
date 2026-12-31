@@ -1,0 +1,16 @@
+Message "HELLO" (5 bytes) -> padded 8 bytes
+  48 45 4C 4C 4F 80 00 00 
+  After removing padding: HELLO
+
+Message "ABCDEFGH" (8 bytes) -> padded 16 bytes
+  41 42 43 44 45 46 47 48 80 00 00 00 00 00 00 00 
+  After removing padding: ABCDEFGH
+
+Message "Network security" (16 bytes) -> padded 24 bytes
+  4E 65 74 77 6F 72 6B 20 73 65 63 75 72 69 74 79 80 00 00 00 00 00 00 00 
+  After removing padding: Network security
+
+Why pad even a complete block?
+The receiver always removes padding. Without a padding block, a message
+whose last bytes look like 1000...0 could not be told apart from padding.
+Always padding makes the removal unambiguous.

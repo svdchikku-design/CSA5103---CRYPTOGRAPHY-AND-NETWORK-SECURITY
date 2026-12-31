@@ -1,0 +1,7 @@
+n = 1022117, e = 17
+Intercepted blocks: 528695 126648 131072 160905 126648 242203
+Attacker encrypts all 26 letters and matches:
+Recovered: SECRET
+
+Not secure, however large n is: only 26 possible blocks exist.
+Fix: use random padding such as OAEP and encrypt larger blocks.

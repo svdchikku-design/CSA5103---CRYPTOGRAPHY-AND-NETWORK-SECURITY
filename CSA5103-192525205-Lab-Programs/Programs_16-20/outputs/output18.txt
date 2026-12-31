@@ -1,0 +1,23 @@
+PC-2 positions for subkey bits 1-24 : 14 17 11 24 1 5 3 28 15 6 21 10 23 19 12 4 26 8 16 7 27 20 13 2
+PC-2 positions for subkey bits 25-48: 41 52 31 37 47 55 30 40 51 45 33 48 44 49 39 56 34 53 46 42 50 36 29 32
+
+First 24 bits taken from half C (1-28) : 24 of 24
+Last 24 bits taken from half D (29-56): 24 of 24
+C and D are rotated separately, so the two subsets stay disjoint.
+
+K1   first24 = 1B02EF  last24 = FC7072
+K2   first24 = 79AED9  last24 = DBC9E5
+K3   first24 = 55FC8A  last24 = 42CF99
+K4   first24 = 72ADD6  last24 = DB351D
+K5   first24 = 7CEC07  last24 = EB53A8
+K6   first24 = 63A53E  last24 = 507B2F
+K7   first24 = EC84B7  last24 = F618BC
+K8   first24 = F78A3A  last24 = C13BFB
+K9   first24 = E0DBEB  last24 = EDE781
+K10  first24 = B1F347  last24 = BA464F
+K11  first24 = 215FD3  last24 = DED386
+K12  first24 = 7571F5  last24 = 9467E9
+K13  first24 = 97C5D1  last24 = FABA41
+K14  first24 = 5F43B7  last24 = F2E73A
+K15  first24 = BF918D  last24 = 3D3F0A
+K16  first24 = CB3D8B  last24 = 0E17F5

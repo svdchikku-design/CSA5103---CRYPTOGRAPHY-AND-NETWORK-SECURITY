@@ -1,0 +1,23 @@
+Symbol frequencies (top 6):
+  '8' : 33
+  ';' : 26
+  '4' : 19
+  '#' : 16
+  ')' : 16
+  '*' : 13
+
+Step 1: '8' is most common and often doubled, so 8 = E
+Step 2: ';48' repeats often, so ; = T and 4 = H (THE)
+Step 3: the other symbols follow from partial words
+
+Key:
+  8=E  ;=T  4=H  #=O  +=D
+  )=S  *=N  5=A  6=I  (=R
+  .=P  0=L  1=F  :=Y  ?=U
+  ==V  -=C  9=M  2=B  3=G
+
+Plaintext:
+AGOODGLASSINTHEBISHOPSHOSTELINTHEDEVILSSEATFORTYONEDEGREESAN
+DTHIRTEENMINUTESNORTHEASTANDBYNORTHMAINBRANCHSEVENTHLIMBEAST
+SIDESHOOTFROMTHELEFTEYEOFTHEDEATHSHEADABEELINEFROMTHETREETHR
+OUGHTHESHOTFIFTYFEETOUT

@@ -1,0 +1,5 @@
+S-DES in CBC mode, key = 01111 11101, IV = 1010 1010
+
+Plaintext : 0000 0001  0010 0011  
+Ciphertext: 1111 0100  0000 1011  
+Decrypted : 0000 0001  0010 0011  

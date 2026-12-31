@@ -1,0 +1,7 @@
+Assume E -> B and T -> U
+4a + b = 1 (mod 26),  19a + b = 20 (mod 26)
+Key found: a = 3, b = 15
+Decryption: p = 9 * (C - 15) mod 26
+
+Enter ciphertext to decrypt: UKB ZBBUNCH NR PU UKB UOBB
+Plaintext: THE MEETING IS AT THE TREE

@@ -1,0 +1,7 @@
+Enter plaintext: affine cipher
+Enter a and b: 5 8
+Encrypted text: ihhwvc swfrcp
+Decrypted text: affine cipher
+
+(a) b has no limitation: it only shifts the result (26 distinct values).
+(b) Values of a NOT allowed (share a factor with 26): 2 4 6 8 10 12 13 14 16 18 20 22 24

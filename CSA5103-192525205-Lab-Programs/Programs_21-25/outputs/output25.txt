@@ -1,0 +1,8 @@
+Public key: e = 31, n = 3599
+Someone reveals that plaintext block M = 413 shares a factor with n.
+
+gcd(M, n) = 59, so p = 59 and q = 61
+Private key d = 3031
+Another ciphertext C = 3039 now decrypts to 2024
+
+Yes, it helps completely: n is factored and RSA is broken.

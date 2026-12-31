@@ -1,0 +1,8 @@
+X           = 48656C6C 6F212121
+T = MAC(X)  = CFA8A324 EE9F795B
+
+Forged message X || (X xor T):
+  48656C6C 6F212121  87CDCF48 81BE587A
+MAC of forged message = CFA8A324 EE9F795B
+
+Same tag T: forgery succeeds without knowing the key.

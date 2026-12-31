@@ -1,0 +1,4 @@
+Total Playfair keys  = 25!  = about 2^83.7
+Equivalent keys: rotating the rows (5) or columns (5) of the
+matrix gives the same encryption, so each key has 25 copies.
+(a) Effectively unique keys = 25!/25 = 24! = about 2^79.0

@@ -1,0 +1,4 @@
+Enter plaintext: Attack at dawn
+Enter keyword (letters only): LEMON
+Encrypted text: Lxfopv ef rnhr
+Decrypted text: Attack at dawn

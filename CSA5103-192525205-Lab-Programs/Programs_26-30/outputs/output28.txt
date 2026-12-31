@@ -1,0 +1,11 @@
+Diffie-Hellman: q = 353, a = 3
+Alice sends 40, Bob sends 248
+Alice key = 160, Bob key = 160
+
+Variant: they send x^a mod q: Alice 168, Bob 288
+Possible agreed value K = A*B mod q = 23
+(both can compute it, but so can Eve)
+
+Eve computes a^-1 mod (q-1) = 235
+Recovered secrets: xA = 97, xB = 233
+So the variant is broken and the secrets are found.

@@ -1,0 +1,5 @@
+Enter 64-bit key in hex: 133457799BBCDFF1
+Enter 64-bit plaintext in hex: 0123456789ABCDEF
+
+Ciphertext: 85E813540F0AB405
+Decrypted : 0123456789ABCDEF

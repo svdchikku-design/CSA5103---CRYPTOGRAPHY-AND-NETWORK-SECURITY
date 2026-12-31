@@ -1,0 +1,14 @@
+ECB: bit error in C1
+  P1 = B70FAEAC 5562F30A  CORRUPTED
+  P2 = 00000002 00000002  ok
+  P3 = 00000003 00000003  ok
+  P4 = 00000004 00000004  ok
+CBC: bit error in C1
+  P1 = A9D8BE52 C1B3DF3E  CORRUPTED
+  P2 = 00000003 00000002  CORRUPTED
+  P3 = 00000003 00000003  ok
+  P4 = 00000004 00000004  ok
+
+(a) Blocks beyond P2 are not affected in CBC.
+(b) A bit error in source P1 changes these ciphertext blocks: C1 C2 C3 C4
+    At the receiver: all blocks decrypt to what was sent, so only the P1 error remains

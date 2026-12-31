@@ -1,0 +1,8 @@
+L  = E(K, 0) = DDEFB2930D861E21
+K1 = BBDF65261B0C3C59
+K2 = 77BECA4C361878A9
+
+(a) Constants: 64-bit block  Rb = 0x1B (x^4 + x^3 + x + 1)
+               128-bit block Rb = 0x87 (x^7 + x^2 + x + 1)
+(b) A left shift multiplies by x in GF(2^b). If the top bit was 1 the
+    result overflows, and XOR with Rb reduces it modulo the field polynomial.

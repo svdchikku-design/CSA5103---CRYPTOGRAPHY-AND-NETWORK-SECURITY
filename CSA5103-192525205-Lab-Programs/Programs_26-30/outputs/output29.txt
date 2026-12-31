@@ -1,0 +1,18 @@
+State: 25 lanes x 64 bits = 1600 bits
+Rate = 1024 bits (16 lanes), capacity = 576 bits (9 lanes)
+
+After absorbing P0, zero capacity lanes: 9
+After theta of round 1, zero capacity lanes: 0
+
+Lane[1,3] = 2631C7DC44797D9E
+Lane[2,3] = 766B986421F54B6F
+Lane[3,3] = 7A5D74D577B3113D
+Lane[4,3] = 5B5ABA737B5C0F79
+Lane[0,4] = 29833794ABA1C3D5
+Lane[1,4] = 2631C7DC44797D9E
+Lane[2,4] = 766B986421F54B6F
+Lane[3,4] = 7A5D74D577B3113D
+Lane[4,4] = 5B5ABA737B5C0F79
+
+Ignoring the permutation steps, all capacity lanes become non-zero
+in the first round of the first block.

@@ -1,0 +1,4 @@
+Enter plaintext: Meet me after the class
+Cipher alphabet: QWERTYUIOPASDFGHJKLZXCVBNM
+Encrypted text : Dttz dt qyztk zit esqll
+Decrypted text : Meet me after the class
