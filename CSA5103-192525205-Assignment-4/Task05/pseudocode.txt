@@ -1,0 +1,70 @@
+ALGORITHM WebOfTrustValidity(TargetKey, KeyRing, Now)
+OUTPUT: VALID, INVALID or UNKNOWN
+BEGIN
+  IF TargetKey is revoked OR expired THEN RETURN INVALID END IF
+  full ← 0 ; marginal ← 0 ; unverifiable ← 0 ; counted ← empty set
+  FOR each s IN TargetKey.signatures DO
+      K ← KeyRing.lookup(s.signerID)
+      IF K is absent THEN unverifiable ← unverifiable + 1 ; CONTINUE END IF
+      IF K.owner IN counted THEN CONTINUE END IF
+      IF K is revoked OR expired THEN CONTINUE END IF          // its signature does not count
+      IF NOT K.valid THEN CONTINUE END IF                      // signer's own key must be valid
+      IF VERIFY(K.publicKey, HASH(TargetKey || s.userID), s.value) = FALSE THEN CONTINUE END IF
+      ADD K.owner TO counted
+      IF K.ownerTrust = FULL THEN full ← full + 1
+      ELSE IF K.ownerTrust = MARGINAL THEN marginal ← marginal + 1 END IF
+  END FOR
+  IF full ≥ 1 OR marginal ≥ 2 THEN RETURN VALID END IF
+  IF unverifiable > 0 THEN RETURN UNKNOWN END IF
+  RETURN INVALID
+END
+
+ALGORITHM ValidateChain(Leaf, Intermediates, TrustAnchors, Now)          // S/MIME hierarchy
+BEGIN
+  path ← BuildPath(Leaf, Intermediates, TrustAnchors)
+  IF path = NONE THEN RETURN REJECT("no path to a trust anchor") END IF
+  FOR i ← 0 TO LENGTH(path) - 2 DO
+      child ← path[i] ; issuer ← path[i+1]
+      IF child.issuerName ≠ issuer.subjectName THEN RETURN REJECT("name chaining") END IF
+      IF NOT VERIFY(issuer.publicKey, HASH(child.body), child.signature) THEN RETURN REJECT("signature") END IF
+      IF Now outside child validity THEN RETURN REJECT("expired") END IF
+      IF issuer.basicConstraints.CA ≠ TRUE OR "keyCertSign" NOT IN issuer.keyUsage THEN
+          RETURN REJECT("issuer is not a CA") END IF
+      IF number of intermediate CAs below issuer > issuer.pathLength THEN RETURN REJECT("path length") END IF
+      IF RevocationStatus(child) ≠ GOOD THEN RETURN REJECT("revocation") END IF
+  END FOR
+  RETURN VALID
+END
+
+ALGORITHM AcceptTLSClient(Session, ClientCert, CertificateVerify, ClientFinished, ACL, Now)
+BEGIN
+  Session.state ← CERT_RECEIVED                    // nothing about the client is proven yet
+  IF ClientCert is absent THEN RETURN ABORT("certificate required") END IF
+  IF ValidateChain(ClientCert, Session.intermediates, ClientTrustAnchors, Now) ≠ VALID THEN
+      RETURN ABORT("bad certificate") END IF
+  IF "clientAuth" NOT IN ClientCert.extendedKeyUsage THEN RETURN ABORT("wrong usage") END IF
+  Session.state ← CHAIN_VALID                      // the certificate is genuine, holder unproven
+  IF NOT VERIFY(ClientCert.publicKey, HASH(Session.transcript), CertificateVerify) THEN
+      RETURN ABORT("no proof of private key") END IF
+  Session.state ← KEY_PROVEN
+  IF ClientFinished ≠ MAC(Session.finishedKey, HASH(Session.transcript)) THEN
+      RETURN ABORT("handshake altered") END IF
+  IF ClientCert.subject NOT IN ACL OR ACL does not permit the requested resource THEN
+      RETURN DENY("not authorised") END IF
+  Session.state ← AUTHENTICATED
+  RETURN ACCEPT(ClientCert.subject)
+END
+
+ALGORITHM ScoreEmail(H, Body)
+BEGIN
+  score ← 0
+  IF H.dmarc = FAIL THEN score ← score + 3 END IF
+  IF H.spf = FAIL THEN score ← score + 1 END IF
+  IF H.dkim ≠ PASS THEN score ← score + 1 END IF
+  IF H.replyTo exists AND Domain(H.replyTo) ≠ Domain(H.from) THEN score ← score + 2 END IF
+  IF Body asks urgently for money or a password THEN score ← score + 2 END IF
+  IF a link's shown address differs from its real target THEN score ← score + 3 END IF
+  IF an attachment can run code THEN score ← score + 3 END IF
+  IF H.spf = PASS AND H.dkim = PASS AND H.dmarc = PASS THEN score ← score - 1 END IF
+  IF score ≥ 5 THEN RETURN (SPAM_OR_PHISHING, score) ELSE RETURN (LEGITIMATE, score) END IF
+END

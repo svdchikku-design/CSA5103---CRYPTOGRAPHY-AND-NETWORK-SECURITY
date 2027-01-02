@@ -1,0 +1,57 @@
+ALGORITHM SendLabReport(Report, PatientID, DoctorEmail, LabSignKey, LabCert, Directory, Now)
+OUTPUT: (SENT, ReportID) or (FAIL, reason)
+BEGIN
+  IF Report is empty OR DoctorEmail is not on the order for PatientID THEN RETURN (FAIL, "bad request") END IF
+  DocCert ← Directory.lookup(DoctorEmail, "keyEncipherment")
+  IF DocCert is absent THEN RETURN (FAIL, "no certificate") END IF
+  IF ValidateCertificate(DocCert, DoctorEmail, "keyEncipherment", HospitalRoots, Now) ≠ VALID THEN RETURN (FAIL, "doctor certificate rejected") END IF
+  IF ValidateCertificate(LabCert, LabEmail, "digitalSignature", HospitalRoots, Now) ≠ VALID THEN RETURN (FAIL, "lab certificate rejected") END IF
+  ReportID ← UniqueIdentifier()
+  signed ← (ReportID, PatientID, LabEmail, DoctorEmail, Now, Report)
+  sig ← SIGN(LabSignKey, HASH(signed))
+  Ks ← RANDOM_KEY(256) ; nonce ← RANDOM_KEY(96)
+  C ← SYM_ENCRYPT(Ks, signed || sig || LabCert) with nonce, authenticated
+  EK ← PK_ENCRYPT(DocCert.publicKey, Ks) ; ERASE Ks
+  AuditLog.append(ReportID, HASH(signed), sig, Now)
+  IF TransmitEmail(DoctorEmail, ENCODE(EK, nonce, C)) fails THEN RETURN (FAIL, "transport") END IF
+  RETURN (SENT, ReportID)
+END
+
+ALGORITHM ReceiveLabReport(Mail, MyEmail, MyPrivateKey, SeenReports, Now)
+OUTPUT: (ACCEPT, report) or (REJECT, reason)
+BEGIN
+  (EK, nonce, C) ← DECODE(Mail)
+  IF decoding fails THEN RETURN (REJECT, "malformed") END IF
+  Ks ← PK_DECRYPT(MyPrivateKey, EK)
+  IF Ks = FAILURE THEN RETURN (REJECT, "not for this key") END IF
+  P ← SYM_DECRYPT(Ks, C) with nonce, authenticated ; ERASE Ks
+  IF P = FAILURE THEN RETURN (REJECT, "altered in transit") END IF
+  (signed, sig, LabCert) ← PARSE(P)
+  IF ValidateCertificate(LabCert, LabEmail, "digitalSignature", HospitalRoots, Now) ≠ VALID THEN RETURN (REJECT, "lab certificate") END IF
+  IF NOT VERIFY(LabCert.publicKey, HASH(signed), sig) THEN RETURN (REJECT, "signature") END IF
+  IF signed.doctor ≠ MyEmail THEN RETURN (REJECT, "wrong recipient") END IF
+  IF signed.ReportID IN SeenReports THEN RETURN (REJECT, "duplicate report") END IF
+  ADD signed.ReportID TO SeenReports
+  Store(signed, sig, LabCert)                  // evidence for non-repudiation
+  RETURN (ACCEPT, signed.Report)
+END
+
+ALGORITHM BranchGatewayReceive(Packet, SAD, Now)
+BEGIN
+  (decision, inner, reason) ← ProcessInboundESP(Packet, SAD, Now)      // Task 3
+  IF decision = DROP THEN Log(Packet.SPI, Packet.sequence, reason) ; RETURN DROP END IF
+  IF inner addresses are not allowed by the policy of this SA THEN
+      Log("policy violation") ; RETURN DROP END IF
+  Forward(inner) ; RETURN FORWARDED
+END
+
+ALGORITHM AcceptPatientConnection(ClientHello, ServerPolicy)
+BEGIN
+  IF ClientHello offers no version ≥ ServerPolicy.minimumVersion THEN RETURN ABORT("protocol version") END IF
+  suite ← strongest authenticated-encryption suite offered by both
+  IF suite = NONE THEN RETURN ABORT("no common suite") END IF
+  send ServerHello, certificate chain, signature over the handshake, Finished
+  IF client Finished does not verify THEN RETURN ABORT("handshake altered") END IF
+  allow requests only over this protected channel ; RETURN ESTABLISHED
+END
+// ValidateCertificate is the routine defined in Task 1 (roots = hospital CA).

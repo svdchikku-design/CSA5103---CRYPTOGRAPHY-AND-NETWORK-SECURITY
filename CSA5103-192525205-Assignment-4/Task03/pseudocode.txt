@@ -1,0 +1,53 @@
+ALGORITHM InitialiseSA(SPI, Keys, W, Lifetime)
+BEGIN
+  SA.SPI ← SPI ; SA.Keys ← Keys ; SA.W ← W
+  SA.Highest ← 0                      // no packet accepted yet
+  SA.Window[0 .. W-1] ← all FALSE     // Window[d] = TRUE means Highest-d was accepted
+  SA.ByteCount ← 0 ; SA.Expiry ← Now + Lifetime
+  RETURN SA
+END
+
+ALGORITHM ProcessInboundESP(Packet, SAD, Now)
+OUTPUT: (ACCEPT, inner data, "ok") or (DROP, reason)
+BEGIN
+  SA ← SAD.lookup(Packet.SPI)
+  IF SA is absent THEN RETURN (DROP, "unknown SPI") END IF
+  IF Now ≥ SA.Expiry THEN RETURN (DROP, "SA expired") END IF
+  s ← Packet.sequence
+  IF s = 0 THEN RETURN (DROP, "invalid sequence number") END IF
+
+  // integrity first: no state changes before this succeeds
+  IF MAC(SA.Keys.integrity, Packet.SPI || s || Packet.IV || Packet.ciphertext) ≠ Packet.ICV THEN
+      RETURN (DROP, "integrity failure") END IF
+
+  IF s > SA.Highest THEN
+      shift ← s - SA.Highest
+      FOR d ← SA.W-1 DOWN TO 0 DO
+          IF d ≥ shift THEN SA.Window[d] ← SA.Window[d - shift]
+          ELSE SA.Window[d] ← FALSE END IF
+      END FOR
+      SA.Highest ← s
+      SA.Window[0] ← TRUE
+  ELSE
+      d ← SA.Highest - s
+      IF d ≥ SA.W THEN RETURN (DROP, "older than window") END IF
+      IF SA.Window[d] = TRUE THEN RETURN (DROP, "replay") END IF
+      SA.Window[d] ← TRUE
+  END IF
+
+  inner ← SYM_DECRYPT(SA.Keys.encryption, Packet.IV, Packet.ciphertext)
+  IF inner = FAILURE OR padding is invalid THEN RETURN (DROP, "malformed payload") END IF
+  SA.ByteCount ← SA.ByteCount + LENGTH(inner)
+  RETURN (ACCEPT, inner, "ok")
+END
+
+ALGORITHM SendESP(Inner, SA)
+BEGIN
+  IF SA.NextSequence reaches its maximum OR SA lifetime is nearly over THEN
+      NegotiateNewSA(SA.peer) through IKE ; use the new SA END IF
+  SA.NextSequence ← SA.NextSequence + 1      // never repeats within one SA
+  IV ← fresh value
+  c ← SYM_ENCRYPT(SA.Keys.encryption, IV, Inner || padding || nextHeader)
+  icv ← MAC(SA.Keys.integrity, SA.SPI || SA.NextSequence || IV || c)
+  RETURN (SA.SPI, SA.NextSequence, IV, c, icv)
+END

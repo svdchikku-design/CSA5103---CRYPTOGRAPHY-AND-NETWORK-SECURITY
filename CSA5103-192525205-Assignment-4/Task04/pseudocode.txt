@@ -1,0 +1,32 @@
+ALGORITHM AcceptSignedMessage(Msg, Sig, SignerCert, TrustedRoots, Now,
+                              Intermediates, ClaimedSender)          // two inputs added
+OUTPUT: ACCEPT, or REJECT with a reason
+BEGIN
+  digest ← HASH(Msg)
+  IF VERIFY(SignerCert.publicKey, digest, Sig) = TRUE THEN
+      IF SignerCert.notBefore ≤ Now AND Now ≤ SignerCert.notAfter THEN
+          // ---- added checks start ----
+          chain ← BuildChain(SignerCert, Intermediates, TrustedRoots)
+          IF chain = NONE THEN RETURN REJECT("no trusted root") END IF
+          FOR each link (child, issuer) IN chain DO
+              IF NOT VERIFY(issuer.publicKey, HASH(child.body), child.signature) THEN
+                  RETURN REJECT("bad certificate signature") END IF
+              IF issuer is not a CA OR "keyCertSign" NOT IN issuer.keyUsage
+                 OR path length is exceeded THEN RETURN REJECT("issuer may not sign certificates") END IF
+              IF Now is outside issuer validity THEN RETURN REJECT("issuer expired") END IF
+          END FOR
+          IF "digitalSignature" NOT IN SignerCert.keyUsage
+             OR "emailProtection" NOT permitted by SignerCert THEN RETURN REJECT("wrong key usage") END IF
+          IF ClaimedSender ≠ SignerCert.emailAddress THEN RETURN REJECT("sender mismatch") END IF
+          FOR each cert IN chain below the root DO
+              state ← RevocationStatus(cert, Now)
+              IF state = REVOKED THEN RETURN REJECT("revoked") END IF
+              IF state = UNKNOWN THEN RETURN REJECT("revocation status unavailable") END IF
+          END FOR
+          // ---- added checks end ----
+          RETURN ACCEPT
+      END IF
+      RETURN REJECT("signer certificate expired or not yet valid")
+  END IF
+  RETURN REJECT("signature invalid")
+END

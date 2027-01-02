@@ -1,0 +1,45 @@
+ALGORITHM PGP_Send(M, KRa, SenderKeyID, Recipients, KeyRing)
+INPUT:  message, sender private key KRa, list of recipient identities, sender's key ring
+OUTPUT: radix-64 text, or (FAIL, reason)
+BEGIN
+  IF M is empty OR Recipients is empty THEN RETURN (FAIL, "missing input") END IF
+  FOR each R IN Recipients DO
+      entry ← KeyRing.lookup(R)
+      IF entry is absent THEN RETURN (FAIL, "no key for " + R) END IF
+      IF entry is revoked OR expired OR NOT entry.valid THEN RETURN (FAIL, "untrusted key for " + R) END IF
+  END FOR
+  digest ← HASH(M)
+  sig ← (SenderKeyID, SIGN(KRa, digest))
+  Z ← COMPRESS(sig || M)
+  Ks ← RANDOM_KEY(256) ; nonce ← RANDOM_KEY(96)
+  C ← SYM_ENCRYPT(Ks, Z) with nonce, authenticated
+  KeyPackets ← empty list
+  FOR each R IN Recipients DO
+      APPEND (KeyID(R), PK_ENCRYPT(PublicKey(R), Ks)) TO KeyPackets
+  END FOR
+  ERASE Ks
+  RETURN RADIX64_ENCODE(KeyPackets, nonce, C)
+END
+
+ALGORITHM PGP_Receive(Text, MyKeyID, KRb, KeyRing)
+OUTPUT: (ACCEPT, M, signer) or (REJECT, reason)
+BEGIN
+  blob ← RADIX64_DECODE(Text)
+  IF blob = FAILURE THEN RETURN (REJECT, "bad encoding") END IF
+  (KeyPackets, nonce, C) ← PARSE(blob)
+  packet ← the entry of KeyPackets whose ID = MyKeyID
+  IF packet is absent THEN RETURN (REJECT, "not a recipient") END IF
+  Ks ← PK_DECRYPT(KRb, packet.encryptedKey)
+  IF Ks = FAILURE THEN RETURN (REJECT, "cannot decrypt") END IF
+  Z ← SYM_DECRYPT(Ks, C) with nonce, authenticated
+  ERASE Ks
+  IF Z = FAILURE THEN RETURN (REJECT, "integrity failure") END IF
+  X ← DECOMPRESS(Z) with a maximum output size
+  IF X = FAILURE THEN RETURN (REJECT, "bad compressed data") END IF
+  (sig, M) ← PARSE(X)
+  entry ← KeyRing.lookup(sig.keyID)
+  IF entry is absent OR NOT entry.valid THEN RETURN (REJECT, "signer not trusted") END IF
+  IF entry is revoked OR expired THEN RETURN (REJECT, "signer key not usable") END IF
+  IF VERIFY(entry.publicKey, HASH(M), sig.value) = FALSE THEN RETURN (REJECT, "signature invalid") END IF
+  RETURN (ACCEPT, M, entry.owner)
+END

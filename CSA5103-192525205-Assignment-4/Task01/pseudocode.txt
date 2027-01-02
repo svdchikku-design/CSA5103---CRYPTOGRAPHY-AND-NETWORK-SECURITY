@@ -1,0 +1,54 @@
+ALGORITHM SendSecureEmail(M, SenderEmail, SenderSignKey, SenderCert, RecipientEmail, RecipientCert, TrustedRoots, Now)
+INPUT:  message, sender identity and private signing key, both certificates
+OUTPUT: (SENT, MessageID) or (FAIL, reason)
+BEGIN
+  IF M is empty OR SenderSignKey is unavailable THEN RETURN (FAIL, "missing input") END IF
+  status ← ValidateCertificate(RecipientCert, RecipientEmail, "keyEncipherment", TrustedRoots, Now)
+  IF status ≠ VALID THEN RETURN (FAIL, "recipient certificate: " + status) END IF
+  status ← ValidateCertificate(SenderCert, SenderEmail, "digitalSignature", TrustedRoots, Now)
+  IF status ≠ VALID THEN RETURN (FAIL, "own certificate: " + status) END IF
+  MessageID ← UniqueIdentifier()
+  header ← (SenderEmail, RecipientEmail, MessageID, Now)
+  signature ← SIGN(SenderSignKey, HASH(header || M))
+  Ks ← RANDOM_KEY(256)
+  nonce ← RANDOM_KEY(96)
+  C ← SYM_ENCRYPT(Ks, header || M || signature) with nonce, authenticated
+  EK ← PK_ENCRYPT(RecipientCert.publicKey, Ks)
+  ERASE Ks
+  result ← TransmitEmail(RecipientEmail, ENCODE(EK, nonce, C, SenderCert))
+  IF result ≠ ACCEPTED_BY_SERVER THEN RETURN (FAIL, "transport error") END IF
+  RETURN (SENT, MessageID)
+END
+
+ALGORITHM ReceiveSecureEmail(Package, MyEmail, MyPrivateKey, ExpectedSender, TrustedRoots, SeenIDs, Now)
+OUTPUT: (ACCEPT, message, signer) or (REJECT, reason)
+BEGIN
+  (EK, nonce, C, SenderCert) ← DECODE(Package)
+  IF decoding fails THEN RETURN (REJECT, "malformed") END IF
+  Ks ← PK_DECRYPT(MyPrivateKey, EK)
+  IF Ks = FAILURE THEN RETURN (REJECT, "cannot decrypt") END IF
+  P ← SYM_DECRYPT(Ks, C) with nonce, authenticated
+  ERASE Ks
+  IF P = FAILURE THEN RETURN (REJECT, "cannot decrypt") END IF
+  (header, M, signature) ← PARSE(P)
+  status ← ValidateCertificate(SenderCert, ExpectedSender, "digitalSignature", TrustedRoots, Now)
+  IF status ≠ VALID THEN RETURN (REJECT, "sender certificate: " + status) END IF
+  IF VERIFY(SenderCert.publicKey, HASH(header || M), signature) = FALSE THEN
+      RETURN (REJECT, "signature invalid") END IF
+  IF header.sender ≠ ExpectedSender OR header.recipient ≠ MyEmail THEN
+      RETURN (REJECT, "identity mismatch") END IF
+  IF header.MessageID IN SeenIDs THEN RETURN (REJECT, "replay") END IF
+  ADD header.MessageID TO SeenIDs
+  RETURN (ACCEPT, M, SenderCert.subject)
+END
+
+ALGORITHM ValidateCertificate(Cert, ExpectedEmail, Usage, TrustedRoots, Now)
+BEGIN
+  IF no chain from Cert to a member of TrustedRoots THEN RETURN "UNTRUSTED" END IF
+  IF any signature in the chain is invalid OR an issuer is not a CA THEN RETURN "BAD_CHAIN" END IF
+  IF Now is outside the validity of any certificate in the chain THEN RETURN "EXPIRED" END IF
+  IF Cert.email ≠ ExpectedEmail THEN RETURN "WRONG_IDENTITY" END IF
+  IF Usage NOT IN Cert.keyUsage THEN RETURN "WRONG_USAGE" END IF
+  IF RevocationStatus(Cert) ≠ GOOD THEN RETURN "REVOKED_OR_UNKNOWN" END IF
+  RETURN "VALID"
+END
