@@ -1,0 +1,12 @@
+|GL3(F2)| 168 |GL3(F3)| 11232
+|GL3(Z4)| 86016 |GL3(Z9)| 221079456
+|GL3(Z36)| = 19016370487296
+Caesar                 keys=2.5000e+01 bits=4.6
+Columnar, 6 columns    keys=7.2000e+02 bits=9.5
+Vigenere, length 8     keys=2.0883e+11 bits=37.6
+Hill 3x3 mod 36        keys=1.9016e+13 bits=44.1
+Monoalphabetic         keys=4.0329e+26 bits=88.4
+K [[7, 2, 3], [4, 9, 2], [1, 5, 8]] det 407 det mod 36 11 gcd 1 det^-1 23
+adj(K) [[62, -1, -23], [-30, 53, -2], [11, -33, 55]]
+K^-1 [[22, 13, 11], [30, 31, 26], [1, 33, 5]]
+K*K^-1 [[1, 0, 0], [0, 1, 0], [0, 0, 1]]

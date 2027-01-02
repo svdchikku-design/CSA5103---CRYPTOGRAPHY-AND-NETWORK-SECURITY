@@ -1,0 +1,12 @@
+plaintext IoC=0.0655
+caesar    IoC=0.0655
+mono      IoC=0.0655
+vigenere  IoC=0.0431
+columnar  IoC=0.0655
+hill36    IoC=0.0287
+length 40 {'caesar': 100.0, 'columnar': 80.0, 'mono': 0.0, 'vigenere': 0.0}
+length 80 {'caesar': 100.0, 'columnar': 95.0, 'mono': 5.0, 'vigenere': 5.0}
+length 160 {'caesar': 100.0, 'columnar': 80.0, 'mono': 20.0, 'vigenere': 85.0}
+length 320 {'caesar': 100.0, 'columnar': 90.0, 'mono': 60.0, 'vigenere': 85.0}
+length 640 {'caesar': 100.0, 'columnar': 100.0, 'mono': 100.0, 'vigenere': 95.0}
+length 1280 {'caesar': 100.0, 'columnar': 85.0, 'mono': 95.0, 'vigenere': 100.0}

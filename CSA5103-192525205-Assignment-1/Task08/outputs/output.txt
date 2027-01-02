@@ -1,0 +1,18 @@
+decrypt shift exact: True | decrypt permutation exact: True
+original             entropy=5.6381 adjacent correlation=0.953
+shift +93 mod 256    entropy=5.6381 adjacent correlation=0.965
+pixel permutation    entropy=5.6381 adjacent correlation=0.003
+extracted and decrypted matches: True | report chars: 201
+MSE=0.01157 PSNR=67.50 dB
+capacity at 1 bit/pixel: 8188 bytes
+embedded 0% chi-square p (embedded region) 0.0000 (whole image) 0.0000
+embedded 10% chi-square p (embedded region) 0.9246 (whole image) 0.0000
+embedded 25% chi-square p (embedded region) 0.9881 (whole image) 0.0000
+embedded 50% chi-square p (embedded region) 0.9996 (whole image) 0.0000
+embedded 75% chi-square p (embedded region) 1.0000 (whole image) 0.0000
+embedded 100% chi-square p (embedded region) 1.0000 (whole image) 1.0000
+JPEG q=100: bit error rate 0.070
+JPEG q=95: bit error rate 0.444
+JPEG q=75: bit error rate 0.502
+JPEG q=50: bit error rate 0.457
+text stego recovered: MEET DR RAO | after whitespace clean-up: '' (secret destroyed)

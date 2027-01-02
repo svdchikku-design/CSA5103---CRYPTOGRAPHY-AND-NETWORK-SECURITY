@@ -1,0 +1,6 @@
+Caesar | 4.6 | Brute force | Very easy | Reject
+Monoalphabetic | 88.4 | Frequency | Easy | Reject
+Vigenere(8) | 37.6 | IoC / Kasiski | Easy | Only with transposition
+Columnar(6) | 9.5 | 720 trials | Easy | Only as second layer
+Hill 3x3 | 44.1 | Known plaintext | Hard by hand | Reject
+Vigenere + columnar | not simply additive | Harder, not secure | Moderate | Recommended for the exercise

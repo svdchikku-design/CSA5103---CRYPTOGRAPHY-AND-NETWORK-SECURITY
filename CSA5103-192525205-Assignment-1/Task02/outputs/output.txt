@@ -1,0 +1,5 @@
+plaintext       GIVEMETFORMINFIVEHUNDREDMG
+ciphertext      SMYMOMGJAVPQPNVZQLXVFZRHYK
+tampered cipher SMYMOMGJAVPQPVVRQLXVFZRHYK
+receiver reads  GIVEMETFORMINNINEHUNDREDMG
+No error raised: FIVE hundred became NINE hundred without knowledge of the key.

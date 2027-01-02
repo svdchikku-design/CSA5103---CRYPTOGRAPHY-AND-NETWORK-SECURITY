@@ -1,0 +1,31 @@
+caesar    round trip 207/207
+mono      round trip 207/207
+vigenere  round trip 207/207
+columnar  round trip 207/207
+hill36    round trip 207/207
+digits/punctuation: PT20481AMOX500MGTWICE -> L9KUKQJYPVBRSCACXZAWO -> PT20481AMOX500MGTWICE
+mono bad key : rejected - key must be a permutation of A-Z
+vigenere empty key : rejected - key must be non-empty A-Z
+hill singular key : rejected - matrix not invertible: gcd(2,36) != 1
+columnar 1 column : rejected - need at least 2 columns
+TOTAL 1039/1039 checks passed
+caesar size=100 enc=0.011ms dec=0.011ms
+caesar size=1000 enc=0.100ms dec=0.098ms
+caesar size=10000 enc=0.991ms dec=0.996ms
+caesar size=100000 enc=9.763ms dec=10.031ms
+mono size=100 enc=0.003ms dec=0.002ms
+mono size=1000 enc=0.003ms dec=0.003ms
+mono size=10000 enc=0.007ms dec=0.007ms
+mono size=100000 enc=0.055ms dec=0.055ms
+vigenere size=100 enc=0.020ms dec=0.022ms
+vigenere size=1000 enc=0.201ms dec=0.234ms
+vigenere size=10000 enc=2.184ms dec=2.284ms
+vigenere size=100000 enc=22.639ms dec=24.965ms
+columnar size=100 enc=0.002ms dec=0.004ms
+columnar size=1000 enc=0.003ms dec=0.015ms
+columnar size=10000 enc=0.008ms dec=0.089ms
+columnar size=100000 enc=0.067ms dec=1.026ms
+hill36 size=100 enc=0.099ms dec=0.096ms
+hill36 size=1000 enc=0.896ms dec=0.976ms
+hill36 size=10000 enc=9.209ms dec=9.473ms
+hill36 size=100000 enc=130.911ms dec=144.023ms

@@ -1,0 +1,15 @@
+1 | Cardiologist | read | Cardiac report (Secret) | ALLOW | level and compartments dominate (ss-property)
+2 | Nurse | read | Allergy record (Secret) | DENY | no read up
+3 | Billing clerk | read | Invoice (Restricted) | ALLOW | level and compartments dominate (ss-property)
+4 | Cardiologist | write | Billing file (Restricted) | DENY | no write down
+5 | Director | read | Lab report (Confidential) | ALLOW | level and compartments dominate (ss-property)
+6 | Cardiologist | read | Oncology note (Secret) | DENY | compartment ONC not held
+7 | Nurse | write | Cardiac report (Secret) | ALLOW | object dominates subject (*-property)
+8 | Lab tech | read | Cardiac vitals (Confidential) | DENY | compartment CARD not held
+9 | Patient | read | Released discharge summary (Public) | ALLOW | level and compartments dominate (ss-property)
+10 | Patient | read | Clinical notes (Confidential) | DENY | no read up
+11 | Billing clerk | read | Diagnosis sheet (Confidential) | DENY | no read up
+12 | Director | write | Public notice (Public) | DENY | no write down
+13 | Director (trusted) | declassify | Discharge summary: Confidential to Public | ALLOW | trusted subject, audited, identifiers reviewed
+14 | Nurse | break-glass | Allergy record (Secret), emergency | ALLOW | outside BLP: read-only, 15 min, logged
+15 | Billing clerk | break-glass | Oncology note | DENY | role has no clinical need

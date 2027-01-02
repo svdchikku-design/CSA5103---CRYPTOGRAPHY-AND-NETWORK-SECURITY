@@ -1,0 +1,13 @@
+plaintext            IoC=0.0675 E%=11.1 bigram score=-8402
+substitution         IoC=0.0675 E%=4.1 bigram score=-13571
+transposition        IoC=0.0675 E%=11.1 bigram score=-9794
+sub + transposition  IoC=0.0675 E%=4.1 bigram score=-14188
+mono attack on substitution alone : accuracy 1.000
+mono attack on product cipher     : accuracy 0.075
+columnar attack on product cipher : accuracy 0.068
+checksums original (plain,weighted) (60, 79) forged rows recomputed (78, 50) - attacker sends the new values and nobody can tell
+one cipher symbol changed | no | YES | YES
+two rows swapped | no | no | YES
+two values changed +1/-1 | no | no | YES
+value forged, checksum recomputed | no | no | no
+rows: ['P01GLU0360', 'P02HBA0788', 'P03URE0540', 'P04GLU0142', 'P05HBA0070', 'P06URE0612'] ...

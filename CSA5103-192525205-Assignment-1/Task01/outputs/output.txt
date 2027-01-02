@@ -1,0 +1,7 @@
+1 | Modify prescription/dosage | Active | Insider or interceptor | No integrity check | 4 | 5 | 20
+2 | Masquerade as a doctor | Active | Impostor | No authentication | 4 | 5 | 20
+3 | Insider copying / key theft | Passive, enables active | Clinic insider | One shared long-lived key | 4 | 4 | 16
+4 | Replay of an old order | Active | Interceptor | No timestamp/sequence no. | 3 | 4 | 12
+5 | Eavesdropping | Passive | Network observer | Weak cipher on public link | 4 | 3 | 12
+6 | Denial of service on records | Active | External attacker | Single central server | 2 | 5 | 10
+7 | Traffic analysis | Passive | Network observer | Visible size and timing | 3 | 2 | 6

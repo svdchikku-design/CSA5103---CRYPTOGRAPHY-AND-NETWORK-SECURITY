@@ -1,0 +1,7 @@
+ORIGINAL: header crib gives key stream MEDICINEMEDICINEMEDICINEMEDICI -> key MEDICINE ; messages opened 200/200
+ORIGINAL: pooled frequency attack (no crib) key = MEDICINE
+REDESIGN: all 200 decrypt correctly: True
+REDESIGN: same header crib yields QFNOWMHVACNPAGYCADRAAUCMGVPWYB ; messages opened 0/200
+REDESIGN: pooled frequency attack key = ABYFCTSQBNIXGBWBFAZO ; messages opened 0/200
+REDESIGN: insider holding the clinic's key sheet opens 200/200 of THAT clinic (not prevented)
+nominal key space per message: 26^20 x 9! = 112.5 bits (old: 37.6 bits)
