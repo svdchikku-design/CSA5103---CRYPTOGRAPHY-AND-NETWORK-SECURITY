@@ -1,0 +1,6 @@
+case,n bits,trial division,Fermat
+"16-bit, close",31,20004,1
+"24-bit, close",47,4500005,1
+"24-bit, far apart",45,1000001,>2000000 (gave up)
+small factor,35,504,>2000000 (gave up)
+"40-bit, close",79,skipped (too slow),1

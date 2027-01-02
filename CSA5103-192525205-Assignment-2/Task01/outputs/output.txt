@@ -1,0 +1,34 @@
+DES round trip True ct ed51eb338457f2dc4dbccff248dffe60
+3DES round trip True ct 8166c6f8c58bce813f44b618f7e43a5e
+Blowfish round trip True ct 213f8bf1b76527fd82443bd2543d806d
+RC5-32/12/16 round trip True ct fa0cd24e36eb54c4f7de99ce4decee26
+DES known answer 85e813540f0ab405 (expected 85e813540f0ab405)
+RC5 known answer 21a5dbee154b8f6d (expected 21a5dbee154b8f6d)
+ECB: distinct ciphertext blocks 3 of 4608 (plaintext has 3)
+CBC: distinct ciphertext blocks 4608 of 4608 (plaintext has 3)
+CTR: distinct ciphertext blocks 4608 of 4608 (plaintext has 3)
+CTR nonce reused: C1 xor C2 == P1 xor P2: True
+attacker knows P1, recovers P2 = DIAGNOSIS: ACUTE VIRAL HEPATITIS B..
+with a fresh nonce the same trick gives 2f6ade1c1c1ed438cc10a84713ac0a65747bc4c2cdd215d2
+ECB 1 flipped ciphertext bit corrupts 8 plaintext bytes at [8, 9, 10, 11, 12, 13, 14, 15]
+CBC 1 flipped ciphertext bit corrupts 9 plaintext bytes at [8, 9, 10, 11, 12, 13, 14, 15, 16]
+CFB 1 flipped ciphertext bit corrupts 9 plaintext bytes at [8, 16, 17, 18, 19, 20, 21, 22, 23]
+OFB 1 flipped ciphertext bit corrupts 1 plaintext bytes at [8]
+CTR 1 flipped ciphertext bit corrupts 1 plaintext bytes at [8]
+DES 1024 bytes: 128 block ops 2048 rounds 13.7 ms
+DES 4096 bytes: 512 block ops 8192 rounds 52.5 ms
+DES 16384 bytes: 2048 block ops 32768 rounds 212.4 ms
+DES 65536 bytes: 8192 block ops 131072 rounds 939.3 ms
+3DES 1024 bytes: 128 block ops 6144 rounds 40.2 ms
+3DES 4096 bytes: 512 block ops 24576 rounds 161.0 ms
+3DES 16384 bytes: 2048 block ops 98304 rounds 645.4 ms
+3DES 65536 bytes: 8192 block ops 393216 rounds 2554.4 ms
+Blowfish 1024 bytes: 128 block ops 2048 rounds 0.8 ms
+Blowfish 4096 bytes: 512 block ops 8192 rounds 2.9 ms
+Blowfish 16384 bytes: 2048 block ops 32768 rounds 11.4 ms
+Blowfish 65536 bytes: 8192 block ops 131072 rounds 46.2 ms
+RC5-32/12/16 1024 bytes: 128 block ops 1536 rounds 0.8 ms
+RC5-32/12/16 4096 bytes: 512 block ops 6144 rounds 3.1 ms
+RC5-32/12/16 16384 bytes: 2048 block ops 24576 rounds 12.3 ms
+RC5-32/12/16 65536 bytes: 8192 block ops 98304 rounds 49.4 ms
+Blowfish key setup costs 521 extra block encryptions per key

@@ -1,0 +1,8 @@
+Stage,Rule
+Generate,"OS secure random source, on the device"
+Store,Identity key in TPM / secure element; never in source code
+Distribute,"Certificates from hospital CA, checked at enrolment"
+Rotate,Identity keys yearly; session keys per session or 1 hour
+Revoke,CRL/OCSP; block device at once when lost
+Compromise,"Revoke, re-enrol, review logs, re-key partners"
+Destroy,Erase session keys when the session ends

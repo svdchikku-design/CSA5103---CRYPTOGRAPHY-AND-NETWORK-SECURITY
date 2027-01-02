@@ -1,0 +1,13 @@
+redesign handshake ok; bytes on the wire: 9084
+REDESIGN MITM: rejected at signature check ( InvalidSignature )
+BASELINE MITM: attacker shares clinic key: True (nothing is checked)
+[1000, 4, 1568, '4', 6, 10112, '3.3']
+[100000, 315, 120992, '276', 6, 109112, '2.9']
+[1000000, 3145, 1207712, 'not run', 6, 1009112, '3.2']
+REDESIGN tampered file rejected: InvalidTag
+BASELINE swap of an RSA block is accepted: DOSE 50 mg (anyone can encrypt with the public key)
+2 sites: pairwise keys 1, identity key pairs 2
+26 sites: pairwise keys 325, identity key pairs 26
+50 sites: pairwise keys 1225, identity key pairs 50
+100 sites: pairwise keys 4950, identity key pairs 100
+500 sites: pairwise keys 124750, identity key pairs 500

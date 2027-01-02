@@ -1,0 +1,6 @@
+case,expected,observed
+untouched,accept,"accepted, identical"
+file byte changed,reject,rejected (InvalidSignature)
+signature changed,reject,rejected (InvalidSignature)
+wrapped key changed,reject,rejected (InvalidSignature)
+nonce changed,reject,rejected (InvalidSignature)

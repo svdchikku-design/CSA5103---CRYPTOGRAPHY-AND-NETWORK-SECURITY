@@ -1,0 +1,6 @@
+measure,baseline,redesign (predicted)
+public-key ops for 100 kB,one per 318-byte block,"fixed, independent of file size"
+man-in-the-middle,succeeds,rejected
+tampered file,accepted silently,rejected
+"keys to manage, 26 sites",325 shared pairs,26 identity keys
+handshake bytes,small,larger (PQC keys and signatures)

@@ -1,0 +1,13 @@
+own hash-then-sign verify: True | altered document: False
+untouched | accept | accepted, identical
+file byte changed | reject | rejected (InvalidSignature)
+signature changed | reject | rejected (InvalidSignature)
+wrapped key changed | reject | rejected (InvalidSignature)
+nonce changed | reject | rejected (InvalidSignature)
+1000 bytes: direct RSA 4 encryptions, 1536 bytes, 3 ms enc+dec | hybrid 1 wrap + 1 signature, 1796 bytes, 1.8 ms
+10000 bytes: direct RSA 32 encryptions, 12288 bytes, 28 ms enc+dec | hybrid 1 wrap + 1 signature, 10796 bytes, 1.7 ms
+100000 bytes: direct RSA 315 encryptions, 120960 bytes, 275 ms enc+dec | hybrid 1 wrap + 1 signature, 100796 bytes, 2.0 ms
+1000000 bytes: direct RSA 3145 encryptions, 1207680 bytes, not run ms enc+dec | hybrid 1 wrap + 1 signature, 1000796 bytes, 3.8 ms
+10000000 bytes: direct RSA 31447 encryptions, 12075648 bytes, not run ms enc+dec | hybrid 1 wrap + 1 signature, 10000796 bytes, 28.4 ms
+BB84 simulation eve=False: sifted bits 10034, error rate 0.0%
+BB84 simulation eve=True: sifted bits 10031, error rate 24.9%

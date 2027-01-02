@@ -1,0 +1,6 @@
+Mode,Bytes damaged,Positions,IV rule,Parallel enc/dec
+ECB,8,8-15,no IV,yes / yes
+CBC,9,8-16,"random, unpredictable IV",no / yes
+CFB,9,8-23,unique IV,no / yes
+OFB,1,8-8,never repeat IV,no / no*
+CTR,1,8-8,never repeat nonce/counter,yes / yes

@@ -1,0 +1,14 @@
+test,prediction,observed,verdict
+same message twice,identical ciphertexts,identical,matches
+"e=3, small message",cube root of C gives M without d,OTP 482913,matches
+"boundaries 0, 1, n-1","decrypt correctly; 0,1,n-1 encrypt to themselves","roundtrip=True, fixed=[True, True, True]",matches
+M >= n,rejected,rejected: message out of range,matches
+p = q,rejected,rejected: p and q must differ,matches
+"gcd(e,phi)!=1",rejected,"rejected: gcd(e, phi) != 1",matches
+multiplicative property,E(a)E(b) = E(ab),339 vs 339,matches
+guess a token from a short list,attacker identifies it by encrypting guesses,DENY,matches
+"1024-bit modulus, q just after p",Fermat factors it at once,factored in 1 step(s),matches
+recover d from factors,"phi and d recovered, message read",OTP 482913,matches
+OAEP same message twice,different ciphertexts,1a398c911ab9df6d... / 37036edcbbbaf42f...,matches
+OAEP round trip,original message,OTP 482913,matches
+OAEP one bit tampered,rejected,decryption error,matches

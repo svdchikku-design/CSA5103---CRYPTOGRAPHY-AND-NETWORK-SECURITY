@@ -1,0 +1,5 @@
+Cipher,Round trip,First 16 ciphertext bytes
+DES,PASS,ed51eb338457f2dc4dbccff248dffe60
+3DES,PASS,8166c6f8c58bce813f44b618f7e43a5e
+Blowfish,PASS,213f8bf1b76527fd82443bd2543d806d
+RC5-32/12/16,PASS,fa0cd24e36eb54c4f7de99ce4decee26

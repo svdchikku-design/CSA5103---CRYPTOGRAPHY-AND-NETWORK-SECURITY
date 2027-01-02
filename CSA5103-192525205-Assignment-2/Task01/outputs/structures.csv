@@ -1,0 +1,5 @@
+Cipher,Structure,Block,Key,Rounds,Status
+DES,"Feistel, 8 S-boxes",64,56 effective,16,broken by brute force
+3DES,DES EDE,64,112/168,48,withdrawn for new use
+Blowfish,"Feistel, key-dependent S",64,32-448,16,legacy (64-bit block)
+RC5,data-dependent rotation,64 here,0-2040,12 here,legacy

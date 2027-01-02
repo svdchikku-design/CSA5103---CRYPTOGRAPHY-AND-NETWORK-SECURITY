@@ -1,0 +1,21 @@
+hand example p=17 q=23 n=391 phi=352 e=3 d=235; M=42 C=189 decrypted=42
+2048-bit key generated, modulus bits 2048
+[same message twice] predicted: identical ciphertexts | observed: identical
+[e=3, small message] predicted: cube root of C gives M without d | observed: OTP 482913
+[boundaries 0, 1, n-1] predicted: decrypt correctly; 0,1,n-1 encrypt to themselves | observed: roundtrip=True, fixed=[True, True, True]
+[M >= n] predicted: rejected | observed: rejected: message out of range
+[p = q] predicted: rejected | observed: rejected: p and q must differ
+[gcd(e,phi)!=1] predicted: rejected | observed: rejected: gcd(e, phi) != 1
+[multiplicative property] predicted: E(a)E(b) = E(ab) | observed: 339 vs 339
+[guess a token from a short list] predicted: attacker identifies it by encrypting guesses | observed: DENY
+16-bit, close: n=1604800999 (31 bits) trial steps=20004 fermat steps=1
+24-bit, close: n=81004752005687 (47 bits) trial steps=4500005 fermat steps=1
+24-bit, far apart: n=30000079000051 (45 bits) trial steps=1000001 fermat steps=>2000000 (gave up)
+small factor: n=30270001009 (35 bits) trial steps=504 fermat steps=>2000000 (gave up)
+40-bit, close: n=490000070033600000900351 (79 bits) trial steps=skipped (too slow) fermat steps=1
+[1024-bit modulus, q just after p] predicted: Fermat factors it at once | observed: factored in 1 step(s)
+[recover d from factors] predicted: phi and d recovered, message read | observed: OTP 482913
+[OAEP same message twice] predicted: different ciphertexts | observed: 1a398c911ab9df6d... / 37036edcbbbaf42f...
+[OAEP round trip] predicted: original message | observed: OTP 482913
+[OAEP one bit tampered] predicted: rejected | observed: decryption error
+cross-check: vetted library decrypts our OAEP ciphertext: True

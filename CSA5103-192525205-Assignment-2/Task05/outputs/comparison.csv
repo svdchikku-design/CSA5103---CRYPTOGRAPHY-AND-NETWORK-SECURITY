@@ -1,0 +1,7 @@
+Scheme,Classical security bits,Public key bytes,ms (keygen or key agreement),Use
+RSA-3072,128,384,127.2,key transport / signatures
+DH-2048,112,256,3.45,key agreement
+ECDH P-256,128,65,0.07,key agreement
+ECDH P-384,192,97,0.34,key agreement
+X25519,128,32,0.06,key agreement
+ML-KEM-768,category 3,1184 (+1088 ct),0.09,post-quantum KEM

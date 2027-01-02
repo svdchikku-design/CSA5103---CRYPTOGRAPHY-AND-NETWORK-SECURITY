@@ -1,0 +1,6 @@
+,RSA,DSA/DSS,ECDSA
+Hard problem,factoring,discrete log,elliptic-curve discrete log
+Public key / signature (128-bit),384 / 384 B,384 / 64 B,65 / 64 B
+Randomness at signing,PSS salt,fresh secret k essential,fresh secret k essential
+Faster operation,verify,sign,sign
+Quantum (Shor),broken,broken,broken

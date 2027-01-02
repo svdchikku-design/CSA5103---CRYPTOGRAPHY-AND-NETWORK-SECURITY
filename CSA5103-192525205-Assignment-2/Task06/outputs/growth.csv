@@ -1,0 +1,6 @@
+file bytes,direct RSA ops,direct size,direct ms,hybrid public ops (send),hybrid size,hybrid ms
+1000,4,1536,3,2,1796,1.8
+10000,32,12288,28,2,10796,1.7
+100000,315,120960,275,2,100796,2.0
+1000000,3145,1207680,not run,2,1000796,3.8
+10000000,31447,12075648,not run,2,10000796,28.4

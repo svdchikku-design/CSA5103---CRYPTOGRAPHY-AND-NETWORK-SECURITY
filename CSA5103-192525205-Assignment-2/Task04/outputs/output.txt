@@ -1,0 +1,15 @@
+hand example p=23 g=5 a=6 b=15: A=8 B=19 K_a=2 K_b=2
+larger toy p=16053604552863817439 g=11: A=3145727359626149196 B=602358299503327883 keys equal: True
+[12, 3947, '0.0008', 3252, '0.1', 114, '0.0']
+[16, 51599, '0.0011', 51267, '2.1', 452, '0.0']
+[20, 1019399, '0.0013', 713130, '27.9', 1716, '0.1']
+[24, 13983239, '0.0016', 7769431, '302.9', 5817, '0.5']
+[28, 255130103, '0.0018', '-', '-', 26647, '2.2']
+[32, 3835350227, '0.0032', '-', '-', 111210, '14.9']
+[36, 63214505183, '0.0041', '-', '-', 382990, '61.6']
+UNAUTHENTICATED: clinic A key 83f1486fd08382a5 = attacker key 83f1486fd08382a5
+UNAUTHENTICATED: clinic B key 8266b73084f7e53a = attacker key 8266b73084f7e53a
+A and B share a key: False
+SIGNED: B verifies genuine A value: True
+SIGNED: attacker substitutes value, keeps signature: False -> abort
+SIGNED: attacker signs with own key: False -> abort

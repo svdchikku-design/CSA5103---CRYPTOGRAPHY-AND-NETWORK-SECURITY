@@ -1,0 +1,31 @@
+gcd(3120,17) = 1
+egcd(17,3120): g=1 x=-367 y=2 steps=5; inverse = 2753
+inverse mod 101: trial search tried 48 values, extended Euclid 6 steps
+inverse mod 3120: trial search tried 101 values, extended Euclid 6 steps
+inverse mod 65520: trial search tried 10867 values, extended Euclid 10 steps
+inverse mod 1048573: trial search tried 299144 values, extended Euclid 12 steps
+inverse mod 10000019: trial search tried 3295629 values, extended Euclid 14 steps
+65^17 mod 3233: naive 17 multiplications, square-and-multiply 7
+65^257 mod 3233: naive 257 multiplications, square-and-multiply 11
+65^4097 mod 3233: naive 4097 multiplications, square-and-multiply 15
+65^65537 mod 3233: naive 65537 multiplications, square-and-multiply 19
+65^1000003 mod 3233: naive 1000003 multiplications, square-and-multiply 29
+n=97 prime trial steps=5 Fermat pass=100.0% MR pass=100.0% of coprime bases
+n=221 composite trial steps=7 Fermat pass=7.4% MR pass=2.1% of coprime bases
+n=561 composite trial steps=2 Fermat pass=100.0% MR pass=2.5% of coprime bases
+n=1105 composite trial steps=3 Fermat pass=100.0% MR pass=3.7% of coprime bases
+n=1729 composite trial steps=4 Fermat pass=100.0% MR pass=12.4% of coprime bases
+n=2465 composite trial steps=3 Fermat pass=100.0% MR pass=3.8% of coprime bases
+n=2821 composite trial steps=4 Fermat pass=100.0% MR pass=12.4% of coprime bases
+n=6601 composite trial steps=4 Fermat pass=100.0% MR pass=6.2% of coprime bases
+n=10007 prime trial steps=50 Fermat pass=100.0% MR pass=100.0% of coprime bases
+n=25326001 composite trial steps=1126 Fermat pass=20.0% MR pass=10.3% of coprime bases
+25326001 fools Miller-Rabin with fixed bases 2,3,5: [True, True, True] base 7: False
+16-bit prime: predicted 6 odd candidates, observed 8 (n=20), 0.0 ms; trial division would need about 1.3e+02 steps
+32-bit prime: predicted 11 odd candidates, observed 12 (n=20), 0.1 ms; trial division would need about 3.3e+04 steps
+64-bit prime: predicted 22 odd candidates, observed 21 (n=20), 0.2 ms; trial division would need about 2.1e+09 steps
+128-bit prime: predicted 44 odd candidates, observed 46 (n=20), 0.5 ms; trial division would need about 9.2e+18 steps
+256-bit prime: predicted 89 odd candidates, observed 52 (n=20), 1.7 ms; trial division would need about 1.7e+38 steps
+512-bit prime: predicted 177 odd candidates, observed 78 (n=8), 13.7 ms; trial division would need about 5.8e+76 steps
+1024-bit prime: predicted 355 odd candidates, observed 568 (n=4), 373.0 ms; trial division would need about 6.7e+153 steps
+1536-bit prime: predicted 532 odd candidates, observed 841 (n=4), 1542.7 ms; trial division would need about 7.8e+230 steps
