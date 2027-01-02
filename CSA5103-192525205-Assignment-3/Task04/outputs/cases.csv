@@ -1,0 +1,12 @@
+case,result
+valid chain,ACCEPT
+expired,REJECT validity: pumps.hospital.test expired
+not yet valid,REJECT validity: pumps.hospital.test not yet valid
+wrong issuer,REJECT issuer/subject mismatch at pumps.hospital.test
+tampered field,REJECT signature invalid on qumps.hospital.test
+hostname mismatch,REJECT name mismatch
+end-entity used as CA,REJECT basic constraints: issuer is not a CA
+untrusted look-alike root,REJECT chain does not end at a trusted root
+revoked,REJECT certificate revoked
+"revoked, check skipped",ACCEPT
+CRL unavailable,REJECT revocation status unavailable (fail closed)

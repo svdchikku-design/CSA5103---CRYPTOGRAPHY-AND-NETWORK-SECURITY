@@ -1,0 +1,22 @@
+collision after 208442 hashes (0.21s), digest 7a2eb80f
+  signed : Purchase order: 10 infusion pumps at Rs 40000 each. Ref 00104221
+  forged : Purchase order: 900 infusion pumps at Rs 95000 each. Ref 00016605
+signature over benign document verifies: True | SAME signature verifies on malicious document: True
+with full SHA-256 the same signature verifies on the second document: False
+
+ElGamal p=15226953474474483143 g=5 x=1957366353752222153 y=12810858076943253201
+  (r,s)=(3532004012043232873, 12522558099840881898)
+  left  g^H(m) = 11353218666674180569
+  right y^r r^s = 11353218666674180569
+  valid: True | altered message: False | altered signature: False
+  repeated k: private key recovered: True
+
+Schnorr q=7613476737237241571 G=25 x=6606043117127540729 Y=11373361015835068004
+  commitment R=10685890857592428834
+  challenge e=851079969071332934
+  response s=4689161303831997583
+  G^s=5916942320564912811
+  R*Y^e=5916942320564912811
+  valid: True | altered message: False | altered response: False
+  repeated k: x = (s1-s2)/(e1-e2) recovers the key: True
+  if the challenge is predictable, a forger builds (R,s) without x and passes that challenge: True

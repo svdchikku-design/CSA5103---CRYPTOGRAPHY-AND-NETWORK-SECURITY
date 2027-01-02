@@ -1,0 +1,6 @@
+scenario,"hash, digest kept","hash, digest recomputed",naive MAC,HMAC
+unchanged,accept,accept,accept,accept
+one byte modified,reject,accept,reject,reject
+appended data,reject,accept,reject,reject
+padding + appended (extension),reject,accept,accept,reject
+truncated,reject,accept,reject,reject

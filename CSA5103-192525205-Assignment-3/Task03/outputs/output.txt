@@ -1,0 +1,12 @@
+DSA toy parameters p=255679525344130343003976053392285644791 q=264976344432313 g=43270231347652866792989876283729160838
+  x=246990492695574 y=85878366863800418872901489547376969645
+RSA s = 0x9e856d66b3a94b4578a0fd3d13d46d85...  s^e mod n equals H(m): True
+DSA (r,s)=(6023148231290, 34809721186679) verifies: True
+valid | accept | accept | accept
+modified message | reject | reject | reject
+modified signature | reject | reject | reject
+wrong public key | reject | reject | reject
+NONCE REUSE: r1==r2 True; recovered k=231908793832159 (true 231908793832159); recovered x=246990492695574 correct=True
+attacker signs new message with stolen x, verifies: True
+TEXTBOOK RSA forgery: sig(1234)*sig(5678) mod n is a valid signature of 7006652: True
+with hash-then-sign the product does not verify for any chosen message: False

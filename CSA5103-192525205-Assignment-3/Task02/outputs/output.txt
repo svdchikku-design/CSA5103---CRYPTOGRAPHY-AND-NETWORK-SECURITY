@@ -1,0 +1,10 @@
+plain hash: attacker replaces file and digest -> receiver accepts: True
+LENGTH EXTENSION succeeded: key length 15 found by trial; forged tag aec5252e4a144152
+forged message: b'file=firmware.bin&allow=read\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01X&allow=admin'
+same extension against HMAC accepted: False
+unchanged | accept | accept | accept | accept
+one byte modified | reject | accept | reject | reject
+appended data | reject | accept | reject | reject
+padding + appended (extension) | reject | accept | accept | reject
+truncated | reject | accept | reject | reject
+our HMAC construction over SHA-256 equals library HMAC: True

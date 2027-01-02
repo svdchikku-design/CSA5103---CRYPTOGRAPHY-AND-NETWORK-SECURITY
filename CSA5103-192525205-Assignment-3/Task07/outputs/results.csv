@@ -1,0 +1,11 @@
+case,baseline,final design,sig checks,image hashes,ms
+valid update v6,ACCEPT,ACCEPT and install,4,1,3.5
+modified image,ACCEPT,REJECT image does not match manifest,4,1,3.5
+modified signature,not applicable,REJECT manifest signature invalid,2,0,1.0
+replayed older v4,ACCEPT,REJECT rollback or same version,4,0,1.0
+expired certificate,ACCEPT,REJECT certificate outside validity,2,0,0.5
+revoked key,ACCEPT,REJECT signing key revoked,2,0,0.5
+attacker's own key,ACCEPT,REJECT release certificate not signed by root,0,0,0.4
+wrong device model,ACCEPT,REJECT wrong device model,4,0,1.0
+clock reset to 2000,not applicable,ACCEPT and install,4,1,3.5
+clock far in future,not applicable,REJECT certificate outside validity,2,0,0.5

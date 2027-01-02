@@ -1,0 +1,13 @@
+normal login                           ACCEPT asha
+mutual authentication (ts+1)           ACCEPT service proven
+replay, cache ON                       REJECT replayed authenticator
+replay, cache OFF                      ACCEPT asha
+replay after skew window, cache OFF    REJECT clock skew too large
+expired ticket                         REJECT ticket expired
+client clock 10 minutes slow           REJECT clock skew too large
+stolen ticket, no session key          REJECT ticket or authenticator cannot be decrypted
+stolen ticket AND session key          ACCEPT asha
+wrong password                         REJECT cannot decrypt AS reply
+KDC down, new login                    REJECT KDC unavailable
+KDC down, ticket already held          ACCEPT asha
+offline guessing on captured AS reply  test password found after 5 guesses: monsoon123

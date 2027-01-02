@@ -1,0 +1,12 @@
+predicted: SHA-256 changes 128 bits on average (sd 8); XOR-fold changes exactly 1 bit
+8 bytes: SHA-256 mean 127.92 sd 8.19 | toy mean 1.00 of 32
+64 bytes: SHA-256 mean 127.84 sd 7.97 | toy mean 1.00 of 32
+1024 bytes: SHA-256 mean 128.10 sd 7.94 | toy mean 1.00 of 32
+8192 bytes: SHA-256 mean 127.69 sd 8.13 | toy mean 1.00 of 32
+similar messages: swap two 4-byte groups -> toy collision: True b'dose=05mg pump=A1' b'=05mdoseg pump=A1'
+toy second pre-image: append 8 zero bytes: True
+k=16: runs [322, 127, 272, 342, 145, 381, 465, 399]... mean 309; theory 321
+k=20: runs [2401, 2832, 795, 1049, 2293, 258, 1198, 1568]... mean 1689; theory 1283
+k=24: runs [6995, 2992, 8866, 7571, 1294, 1879, 4935, 5802]... mean 3660; theory 5134
+k=28: runs [1952, 4306, 40930, 24281, 21094, 26426, 31676, 16599]... mean 19660; theory 20534
+k=32: runs [47699, 112631, 4691, 49018, 35444, 94321, 61860, 35691]... mean 64279; theory 82137

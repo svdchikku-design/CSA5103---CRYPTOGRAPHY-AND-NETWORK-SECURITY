@@ -1,0 +1,5 @@
+case,expected,RSA,DSA
+valid,accept,accept,accept
+modified message,reject,reject,reject
+modified signature,reject,reject,reject
+wrong public key,reject,reject,reject

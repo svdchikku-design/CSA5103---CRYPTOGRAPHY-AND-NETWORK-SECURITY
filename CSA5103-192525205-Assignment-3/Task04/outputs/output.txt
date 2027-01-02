@@ -1,0 +1,18 @@
+valid chain                  ACCEPT
+expired                      REJECT validity: pumps.hospital.test expired
+not yet valid                REJECT validity: pumps.hospital.test not yet valid
+wrong issuer                 REJECT issuer/subject mismatch at pumps.hospital.test
+tampered field               REJECT signature invalid on qumps.hospital.test
+hostname mismatch            REJECT name mismatch
+end-entity used as CA        REJECT basic constraints: issuer is not a CA
+untrusted look-alike root    REJECT chain does not end at a trusted root
+revoked                      REJECT certificate revoked
+revoked, check skipped       ACCEPT
+CRL unavailable              REJECT revocation status unavailable (fail closed)
+CRL with 0 entries: 200 bytes
+CRL with 100 entries: 4106 bytes
+CRL with 1000 entries: 39203 bytes
+CRL with 10000 entries: 390174 bytes
+OCSP request bytes 115 response bytes 364 status REVOKED
+leaf fields: subject=CN=pumps.hospital.test issuer=CN=Hospital Issuing CA serial=620942983412858559062461513392538998061314176332
+  valid 2026-12-23 to 2027-04-02 sig=sha384

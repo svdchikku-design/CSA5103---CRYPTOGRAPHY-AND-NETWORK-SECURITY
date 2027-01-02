@@ -1,0 +1,13 @@
+valid update v6        baseline=ACCEPT         design=ACCEPT and install (sig checks 4, hashes 1, 3.5 ms)
+modified image         baseline=ACCEPT         design=REJECT image does not match manifest (sig checks 4, hashes 1, 3.5 ms)
+modified signature     baseline=not applicable design=REJECT manifest signature invalid (sig checks 2, hashes 0, 1.0 ms)
+replayed older v4      baseline=ACCEPT         design=REJECT rollback or same version (sig checks 4, hashes 0, 1.0 ms)
+expired certificate    baseline=ACCEPT         design=REJECT certificate outside validity (sig checks 2, hashes 0, 0.5 ms)
+revoked key            baseline=ACCEPT         design=REJECT signing key revoked (sig checks 2, hashes 0, 0.5 ms)
+attacker's own key     baseline=ACCEPT         design=REJECT release certificate not signed by root (sig checks 0, hashes 0, 0.4 ms)
+wrong device model     baseline=ACCEPT         design=REJECT wrong device model (sig checks 4, hashes 0, 1.0 ms)
+clock reset to 2000    baseline=not applicable design=ACCEPT and install (sig checks 4, hashes 1, 3.5 ms)
+clock far in future    baseline=not applicable design=REJECT certificate outside validity (sig checks 2, hashes 0, 0.5 ms)
+old revocation list replayed is ignored: True | still revoked: REJECT signing key revoked
+added metadata bytes: 9285
+pump authentication: ACCEPT | replayed answer to a new nonce: REJECT
