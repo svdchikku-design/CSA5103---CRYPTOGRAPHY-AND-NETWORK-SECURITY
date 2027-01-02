@@ -1,0 +1,6 @@
+case,plain,compressed,binary,base64,public ops,sym ops,send ms
+1 recipient,972,521,963,1284,2,1,125.75
+5 recipients,972,523,2533,3380,6,1,125.76
+10x repeated text,9720,597,1039,1388,2,1,124.24
+random text,936,1270,1712,2284,2,1,124.27
+10x random text,9720,8008,8450,11268,2,1,124.07

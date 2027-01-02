@@ -1,0 +1,7 @@
+measure,S/MIME,PGP-style
+"public-key ops, sender","2 (sign, wrap)","2 (sign, wrap)"
+"public-key ops, receiver","unwrap, signature, 2 chain signatures, 2 CRL signatures","unwrap, signature (+ introducer signatures once)"
+"message size, signed+encrypted",6818 B (PEM),1200 B (base64)
+certificate/key overhead,2220 B certificates inside,0 B; key fetched beforehand
+new unknown sender,automatic if chain ends at trusted root,"fetch key, check fingerprint or introducers"
+receiver must trust,"root CA, CA procedures, CRLs",chosen introducers

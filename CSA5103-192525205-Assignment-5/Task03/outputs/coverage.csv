@@ -1,0 +1,7 @@
+part,ESP transport,ESP tunnel,AH transport
+original IP header,"visible, not authenticated",encrypted + authenticated (inner),authenticated except mutable fields
+new outer IP header,none,"visible, not authenticated",none in transport mode
+"ESP/AH header (SPI, seq)",authenticated,authenticated,authenticated
+TCP/UDP header,encrypted + authenticated,encrypted + authenticated,"visible, authenticated"
+application data,encrypted + authenticated,encrypted + authenticated,"visible, authenticated"
+ICV,is the tag,is the tag,is the tag

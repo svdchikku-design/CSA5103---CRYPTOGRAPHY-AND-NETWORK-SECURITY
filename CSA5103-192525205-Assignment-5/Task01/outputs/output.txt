@@ -1,0 +1,54 @@
+$ mailtool.py send -s alice -r bob work/m.txt work/m.asc
+session_key_id: caed2592901ea229
+plain: 972
+signature: 384
+before_compress: 1376
+after_compress: 523
+key_packets: 392
+ciphertext: 539
+binary: 965
+base64: 1288
+public_ops: 2
+symmetric_ops: 1
+exit status 0
+$ mailtool.py receive -u bob -t alice work/m.asc
+checks passed: encoding, header, recipient, session key, GCM tag, size limit, signer trusted, signature
+signature: VALID, signer: alice 485ddbb637d7416c
+message: Patient P-2041: continue metformin 500 mg twice daily. Review HbA1c in 3 months. Patient P-2041: continue metformin 500 mg twice daily. Review HbA1c in 3 months. Patient P-2041: continue metformin 500
+exit status 0
+
+LABELLED VIEW (hex, first bytes of each part)
+  magic + recipient count                                       10 B  5356442d504750310001
+  recipient key id                                               8 B  7c1f64f22b97988f
+  RSA-OAEP wrapped session key                                 384 B  72f0bf58bf3985ac0ebff53daee36fda
+  GCM nonce                                                     12 B  89984c5ca890553ef27f0339
+  ciphertext of compressed (signer id | signature | message)   522 B  e828eba350784799c7e1506e020c5134
+  GCM tag                                                       16 B  b7311f4e7da83ce45e26a9eb677a7aea
+  base64 begins: U1ZELVBHUDEAAQAAAYh8H2TyK5eYj3Lwv1i/OYWsDr/1Pa7jb9pfBGbG9QM6kGuZ
+
+PREDICTIONS: each extra recipient adds 392 bytes and 1 public-key operation; symmetric ops stay 1;
+ a 10x message raises the size much less than 10x here because repeated text compresses; recipients change the number of public-key operations, message size does not change it
+['1 recipient', 972, 521, 963, 1284, 2, 1, '125.75']
+['5 recipients', 972, 523, 2533, 3380, 6, 1, '125.76']
+['10x repeated text', 9720, 597, 1039, 1388, 2, 1, '124.24']
+['random text', 936, 1270, 1712, 2284, 2, 1, '124.27']
+['10x random text', 9720, 8008, 8450, 11268, 2, 1, '124.07']
+
+BOUNDARY AND TAMPER CASES
+$ mailtool.py receive -u bob -t alice work/t.asc
+ERROR 5: integrity check failed: message or header altered
+exit status 5
+$ mailtool.py receive -u mallory -t alice work/m.asc
+ERROR 3: you are not a recipient of this message
+exit status 3
+$ mailtool.py receive -u bob -t alice work/f.asc
+ERROR 6: signer key 01ee13c9ee937081 is not in your validated key ring
+exit status 6
+$ mailtool.py receive -u bob -t alice work/e.asc
+checks passed: encoding, header, recipient, session key, GCM tag, size limit, signer trusted, signature
+signature: VALID, signer: alice 485ddbb637d7416c
+message:
+exit status 0
+$ mailtool.py receive -u bob -t alice work/g.asc
+ERROR 2: bad base64 encoding
+exit status 2

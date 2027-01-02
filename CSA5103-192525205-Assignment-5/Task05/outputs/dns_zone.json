@@ -1,0 +1,17 @@
+{
+  "hospital.test": {
+    "TXT": "v=spf1 ip4:192.0.2.10 -all"
+  },
+  "s1._domainkey.hospital.test": {
+    "TXT": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjXPknvBkfcuRnByeEJl7p9KRmDpFGZ6+avBUkScUUyIX6ISrmvNaxJAQuiU9c/b5QCmD5GODLy73cReXLAoIkmZMd3V1wEatLmZ1HsjfABsqcpkq5fNqHvTxrpTOB4dUe39Z1hGGrq6+aTRxOHBFoqPhDd8K15cvVQCBk98P9HgGcn6ocZSRx/O7b2FpJHrVFdLZXPI9IfcHF7eEiySKsuzhJBBe+GjDbIFQLKhfCzjfh7ycyQwqSlAUbbrwBK0syNZCJXmUSVv3JAzGWHTOZxzalDpZiIGlR+FiUIznRQSpkrwQAD/T8NXfz+n6+xvN4y92Y2mEUlIdA8BY172/OwIDAQAB"
+  },
+  "_dmarc.hospital.test": {
+    "TXT": "v=DMARC1; p=reject; adkim=r; aspf=r"
+  },
+  "list.test": {
+    "TXT": "v=spf1 ip4:198.51.100.20 -all"
+  },
+  "attacker.test": {
+    "TXT": "v=spf1 ip4:203.0.113.66 -all"
+  }
+}

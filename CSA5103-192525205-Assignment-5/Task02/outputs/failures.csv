@@ -1,0 +1,7 @@
+case,prediction,rejected at,observed error
+expired certificate,reject: dates,validity period,certificate has expired
+untrusted CA,reject: chain,chain building,unable to get local issuer certificate
+sender email mismatch,reject: identity,email match,email address mismatch
+revoked certificate,reject: CRL,revocation,certificate revoked
+tampered message body,reject: digest,message digest,content verify error (digest/signature mismatch)
+missing intermediate,reject: chain,chain building,unable to get local issuer certificate

@@ -1,0 +1,22 @@
+HAND-DERIVED EXPECTATION: alice, bob, erin can decrypt; carol (expired) and dave (revoked) cannot
+Recipients valid: 3 | skipped: 2 (1 expired, 1 revoked)
+succeeded: ['alice', 'bob', 'erin']
+skipped: [('carol', 'expired'), ('dave', 'revoked')]
+final size 343 bytes | public-key operations 3 | symmetric operations 1
+  alice  state=valid    expected decrypts actual decrypted
+  bob    state=valid    expected decrypts actual decrypted
+  carol  state=expired  expected cannot   actual cannot: no key packet for this recipient
+  dave   state=revoked  expected cannot   actual cannot: no key packet for this recipient
+  erin   state=valid    expected decrypts actual decrypted
+ROLLOVER bob: new key decrypts new mail: True | old private key still reads old mail: True
+old key reads new mail: False
+after revoking bob's new key: no valid recipient: nothing sent
+missing key: no valid recipient: nothing sent
+TEN-USER RUN: Recipients valid: 8 | skipped: 2 (1 expired, 1 revoked)
+Public-key operations: 8 | Symmetric operations: 1
+n,public,symmetric,bytes,ms = [1, 1, 1, 167, '0.2']
+n,public,symmetric,bytes,ms = [10, 10, 1, 959, '0.9']
+n,public,symmetric,bytes,ms = [100, 100, 1, 8879, '8.4']
+n,public,symmetric,bytes,ms = [1000, 1000, 1, 88079, '84.9']
+n,public,symmetric,bytes,ms = [10000, 10000, 1, 880079, '851.1']
+200,000 subscribers would need 200000 wraps and about 17.6 MB of key packets in one message

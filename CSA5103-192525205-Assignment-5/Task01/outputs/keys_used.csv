@@ -1,0 +1,7 @@
+step,key used
+sign,sender private key
+compress,none
+encrypt body,fresh AES-256 session key
+wrap session key,each recipient public key
+unwrap,that recipient private key
+verify,sender public key from validated ring

@@ -1,0 +1,8 @@
+test,predicted,observed,log reason
+exact replay of 100,DROP,DROP,DROP seq=100 replay (d=0)
+delayed W/2: seq 84 (d=16),ACCEPT,ACCEPT,ACCEPT seq=84 highest=100
+window edge: seq 69 (d=31),ACCEPT,ACCEPT,ACCEPT seq=69 highest=100
+just outside: seq 68 (d=32),DROP,DROP,DROP seq=68 older than window (d=32)
+far delayed: seq 50 (d=50),DROP,DROP,DROP seq=50 older than window (d=50)
+replay with sequence changed to 101,DROP,DROP,DROP seq=101 ICV failure
+seq 84 again,DROP,DROP,DROP seq=84 replay (d=16)

@@ -1,0 +1,52 @@
+TASK 4.1 normal calls
+negotiated: TLSv1.3 TLS_AES_256_GCM_SHA384
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Sat, 02 Jan 2027 04:18:21 GMT
+Content-Type: application/json
+Content-Length: 16
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Content-Security-Policy: default-src 'none'
+X-Content-Type-Options: nosniff
+Cache-Control: no-store
+
+{"status": "ok"}
+negotiated: TLSv1.3 TLS_AES_256_GCM_SHA384
+HTTP/1.0 200 OK {"id": "P-2041", "note": "test record", "client": "clinic-07"}
+
+SERVER CHAIN AND CLIENT-SIDE VALIDATION
+  0 s:CN = localhost
+  i:CN = SVD Lab Issuing CA
+  1 s:CN = SVD Lab Issuing CA
+  i:CN = SVD Lab Root CA
+  Peer signature type: RSA-PSS
+  Server Temp Key: ECDH, secp384r1, 384 bits
+  Verification: OK
+  Verified peername: localhost
+  New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+  Verify return code: 0 (ok)
+checks: chain to SVD Lab Root CA, signatures, validity dates, CA constraints, serverAuth usage, hostname = localhost
+
+TASK 4.2 HANDSHAKE MESSAGES (openssl -msg; >>> client sends, <<< server sends)
+  >>> Handshake [length 011f], ClientHello
+  <<< Handshake [length 00bb], ServerHello
+  <<< Handshake [length 0006], EncryptedExtensions
+  <<< Handshake [length 0027], CertificateRequest
+  <<< Handshake [length 0891], Certificate
+  <<< Handshake [length 0188], CertificateVerify
+  <<< Handshake [length 0034], Finished
+  >>> ChangeCipherSpec [length 0001]
+  >>> Handshake [length 089e], Certificate
+  >>> Handshake [length 0188], CertificateVerify
+  >>> Handshake [length 0034], Finished
+  <<< Handshake [length 0549], NewSessionTicket
+
+TASK 4.3 predictions first, then execution
+[(a) expired server certificate] predicted: fail at certificate validation | observed: failed (certificate has expired)
+[(b) connect using IP address] predicted: fail at name check | observed: failed (IP address mismatch, certificate is not valid for '127.0.0.1'.)
+[(c) server limited to TLS 1.0] predicted: fail at version negotiation | observed: failed (TLSV1_ALERT_PROTOCOL_VERSION)
+[(d) no client certificate] predicted: handshake ok, HTTP 403 | observed: connected (HTTP/1.0 403 Forbidden)
+
+TASK 4.4 downgrade experiment (localhost only)
+weak server, weak-only client: CONNECTED with TLSv1 AES128-SHA
+fixed server, weak-only client: REFUSED: TLSV1_ALERT_PROTOCOL_VERSION

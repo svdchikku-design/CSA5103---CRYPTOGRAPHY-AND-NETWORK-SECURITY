@@ -1,0 +1,5 @@
+change,prediction,observed,reason / status
+(a) expired server certificate,fail at certificate validation,failed,certificate has expired
+(b) connect using IP address,fail at name check,failed,"IP address mismatch, certificate is not valid for '127.0.0.1'."
+(c) server limited to TLS 1.0,fail at version negotiation,failed,TLSV1_ALERT_PROTOCOL_VERSION
+(d) no client certificate,"handshake ok, HTTP 403",connected,HTTP/1.0 403 Forbidden

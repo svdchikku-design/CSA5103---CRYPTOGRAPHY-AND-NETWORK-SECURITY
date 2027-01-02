@@ -1,0 +1,6 @@
+message,predicted,SPF,DKIM,DMARC,action
+M1 legitimate,pass,pass,pass,pass,deliver
+"M2 spoofed, unauthorised server",fail,fail,none,fail,reject
+M3 mailing list modifies,fail,pass,fail,fail,reject
+M4 SPF passes for another domain,fail,pass,none,fail,reject
+"M5 plain forwarding, unchanged",pass,fail,pass,pass,deliver

@@ -1,0 +1,38 @@
+SA: spi=0x00001001 mode=tunnel cipher=AES-256-GCM window=32 peers 203.0.113.1 -> 198.51.100.1 (keys derived, not printed)
+
+STAGE A: normal protection
+ACCEPT spi=0x00001001 seq=1 highest=1 window=00000000000000000000000000000001 ICV=ok
+   decapsulated: 10.1.0.5 -> 10.2.0.9 vital-reading #001 HR=72
+ACCEPT spi=0x00001001 seq=2 highest=2 window=00000000000000000000000000000011 ICV=ok
+   decapsulated: 10.1.0.5 -> 10.2.0.9 vital-reading #002 HR=72
+ACCEPT spi=0x00001001 seq=3 highest=3 window=00000000000000000000000000000111 ICV=ok
+   decapsulated: 10.1.0.5 -> 10.2.0.9 vital-reading #003 HR=72
+ACCEPT spi=0x00001001 seq=4 highest=4 window=00000000000000000000000000001111 ICV=ok
+   decapsulated: 10.1.0.5 -> 10.2.0.9 vital-reading #004 HR=72
+ACCEPT spi=0x00001001 seq=5 highest=5 window=00000000000000000000000000011111 ICV=ok
+   decapsulated: 10.1.0.5 -> 10.2.0.9 vital-reading #005 HR=72
+state after stream: highest 100 window 01111111111111101111111111111111
+
+STAGE B: predictions recorded before execution (W = 32, highest = 100)
+[exact replay of 100] predicted DROP | got DROP | DROP seq=100 replay (d=0)
+[delayed W/2: seq 84 (d=16)] predicted ACCEPT | got ACCEPT | ACCEPT spi=0x00001001 seq=84 highest=100 window=01111111111111111111111111111111 ICV=ok
+[window edge: seq 69 (d=31)] predicted ACCEPT | got ACCEPT | ACCEPT spi=0x00001001 seq=69 highest=100 window=11111111111111111111111111111111 ICV=ok
+[just outside: seq 68 (d=32)] predicted DROP | got DROP | DROP seq=68 older than window (d=32)
+[far delayed: seq 50 (d=50)] predicted DROP | got DROP | DROP seq=50 older than window (d=50)
+[replay with sequence changed to 101] predicted DROP | got DROP | DROP spi=0x00001001 seq=101 ICV failure
+[seq 84 again] predicted DROP | got DROP | DROP seq=84 replay (d=16)
+
+STAGE C: tamper and misconfiguration
+DROP spi=0x00001001 seq=101 ICV failure | response to sender: None
+DROP spi=0x00009999 unknown SPI | response to sender: None
+last sequence number used: True
+SENDER: sequence space exhausted: rekey required
+after rekey: ACCEPT spi=0x00001002 seq=1 highest=1 window=000000000000000
+old SA packet: DROP spi=0x00001001 unknown SPI
+
+first packet on the wire (hex): 450000640001000040321431cb007101c6336401000010010000000100000000000000013f768f1b59411f68040f6237 ...
+
+STAGE D: AH vs ESP behind NAT
+AH verify after TTL change: True
+AH verify after NAT source rewrite: False
+ESP verify after NAT source rewrite: True

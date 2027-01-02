@@ -1,0 +1,25 @@
+
+[M1 legitimate] predicted DMARC: pass
+  SPF  : ip=192.0.2.10 envelope domain=hospital.test evidence=ip4:192.0.2.10 -> pass
+  DKIM : d=hospital.test body hash and header signature match -> pass
+  DMARC: visible From=hospital.test SPF aligned=True DKIM aligned=True -> pass, action deliver
+
+[M2 spoofed, unauthorised server] predicted DMARC: fail
+  SPF  : ip=203.0.113.99 envelope domain=hospital.test evidence=v=spf1 ip4:192.0.2.10 -all -> fail
+  DKIM : d=None no signature -> none
+  DMARC: visible From=hospital.test SPF aligned=False DKIM aligned=False -> fail, action reject
+
+[M3 mailing list modifies] predicted DMARC: fail
+  SPF  : ip=198.51.100.20 envelope domain=list.test evidence=ip4:198.51.100.20 -> pass
+  DKIM : d=hospital.test body hash mismatch -> fail
+  DMARC: visible From=hospital.test SPF aligned=False DKIM aligned=False -> fail, action reject
+
+[M4 SPF passes for another domain] predicted DMARC: fail
+  SPF  : ip=203.0.113.66 envelope domain=attacker.test evidence=ip4:203.0.113.66 -> pass
+  DKIM : d=None no signature -> none
+  DMARC: visible From=hospital.test SPF aligned=False DKIM aligned=False -> fail, action reject
+
+[M5 plain forwarding, unchanged] predicted DMARC: pass
+  SPF  : ip=198.51.100.20 envelope domain=hospital.test evidence=v=spf1 ip4:192.0.2.10 -all -> fail
+  DKIM : d=hospital.test body hash and header signature match -> pass
+  DMARC: visible From=hospital.test SPF aligned=False DKIM aligned=True -> pass, action deliver

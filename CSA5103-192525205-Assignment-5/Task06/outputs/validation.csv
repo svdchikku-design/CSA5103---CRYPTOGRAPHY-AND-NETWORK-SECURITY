@@ -1,0 +1,6 @@
+recipient,key state,expected,actual
+alice,valid,decrypts,decrypted
+bob,valid,decrypts,decrypted
+carol,expired,cannot,cannot: no key packet for this recipient
+dave,revoked,cannot,cannot: no key packet for this recipient
+erin,valid,decrypts,decrypted

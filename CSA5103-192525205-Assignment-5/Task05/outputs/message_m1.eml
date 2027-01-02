@@ -1,0 +1,8 @@
+from: reports@hospital.test
+to: doctor@clinic.test
+subject: Lab report 77
+date: Sat, 02 Jan 2027 09:00:00 +0530
+dkim-signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hospital.test; s=s1; h=from:to:subject:date; bh=YU6HAIEhUAzlvPHh3VCuCXidW2RmCzD6Llv/uwvjwbw=; b=bq3RGXPoE3lJAmxvIg/tXWsuYNenAXsTuadwU3zFIYt9ySbfiXuAlDOtyvL5sAmVlPJ6NU+krqUNAT4Y0LeRvctdkYl2M5HWY4WlhrHgLFlMlCiTokabsjFpf+rGnJ4S1i8sBe/PDX4Ocr/5bU4R0hYUbeAjy4aJAp7i/fDj5D0eCzPKBI+d1N3Q0R4eSsO7YpemjL6o+1ixT+vTOtzqaPWyrXMi2qmBwysIaODFkwYEoZ76pQdifrhFnf1F9rU/OzRr7xadf10dqxClxJwwDUFcjei8QILgRLG4l3quF3imV/2WqATFQr8r6+yp1oRlfh34sZDHM7/8XUwrwV8QBw==
+
+Dear Doctor,
+Report 77 is ready. HbA1c 7.9.

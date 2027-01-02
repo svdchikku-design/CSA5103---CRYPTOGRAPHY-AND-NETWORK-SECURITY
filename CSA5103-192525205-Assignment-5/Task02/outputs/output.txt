@@ -1,0 +1,36 @@
+S/MIME NORMAL CASE: exit 0 CMS Verification successful
+receiver validation sequence: 1 decrypt with User2 key | 2 verify signature over content | 3 build chain | 4 check dates, CA flags, purpose | 5 CRLs | 6 email match
+u1.pem: OK
+Chain:
+depth=0: CN = User One, emailAddress = user1@hospital.test (untrusted)
+depth=1: CN = SVD Lab Issuing CA (untrusted)
+depth=2: CN = SVD Lab Root CA
+subject=CN = User One, emailAddress = user1@hospital.test
+issuer=CN = SVD Lab Issuing CA
+user1@hospital.test
+notBefore=Jan  1 04:18:15 2027 GMT
+notAfter=Apr  2 04:18:15 2027 GMT
+[expired certificate] predicted: reject: dates | exit 4 | first rejecting step: validity period | certificate has expired
+   raw: 8030858A0A7F0000:error:17000064:CMS routines:cms_signerinfo_verify_cert:certificate verify error:../crypto/cms/cms_smime.c:289:Verify error: certificate has exp
+[untrusted CA] predicted: reject: chain | exit 4 | first rejecting step: chain building | unable to get local issuer certificate
+   raw: 80201E7ED27F0000:error:17000064:CMS routines:cms_signerinfo_verify_cert:certificate verify error:../crypto/cms/cms_smime.c:289:Verify error: unable to get local
+[sender email mismatch] predicted: reject: identity | exit 4 | first rejecting step: email match | email address mismatch
+   raw: 80209BFFFB7E0000:error:17000064:CMS routines:cms_signerinfo_verify_cert:certificate verify error:../crypto/cms/cms_smime.c:289:Verify error: email address misma
+[revoked certificate] predicted: reject: CRL | exit 4 | first rejecting step: revocation | certificate revoked
+   raw: 801083A5297F0000:error:17000064:CMS routines:cms_signerinfo_verify_cert:certificate verify error:../crypto/cms/cms_smime.c:289:Verify error: certificate revoked
+[tampered message body] predicted: reject: digest | exit 4 | first rejecting step: message digest | content verify error (digest/signature mismatch)
+   raw: 80809C4C367F0000:error:1700006D:CMS routines:CMS_verify:content verify error:../crypto/cms/cms_smime.c:457:
+[missing intermediate] predicted: reject: chain | exit 4 | first rejecting step: chain building | unable to get local issuer certificate
+   raw: 80004DB9D17F0000:error:17000064:CMS routines:cms_signerinfo_verify_cert:certificate verify error:../crypto/cms/cms_smime.c:289:Verify error: unable to get local
+
+PGP two marginal introducers: alice key valid = True
+  ACCEPTED, signer alice | trust path: carol, dave -> alice
+
+PGP one marginal introducer: alice key valid = False
+  WARNING: key not validated (insufficient signatures) -> signer key 85cfd05465e1b112 is not in your validated key ring
+public-key ops, sender | 2 (sign, wrap) | 2 (sign, wrap)
+public-key ops, receiver | unwrap, signature, 2 chain signatures, 2 CRL signatures | unwrap, signature (+ introducer signatures once)
+message size, signed+encrypted | 6818 B (PEM) | 1200 B (base64)
+certificate/key overhead | 2220 B certificates inside | 0 B; key fetched beforehand
+new unknown sender | automatic if chain ends at trusted root | fetch key, check fingerprint or introducers
+receiver must trust | root CA, CA procedures, CRLs | chosen introducers
